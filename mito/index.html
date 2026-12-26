@@ -15,15 +15,15 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* MI.TO · struttura Trade Republic: titoli-scheda in alto, righe piatte, schede orizzontali, due pulsanti fluttuanti. Un solo segnale arancio per ciò che è vivo. */
 :root{color-scheme:dark;--pg:#0a0a0a}
-#ph{--bg:#000;--c1:#111112;--c2:#1E1E20;--tx:#fff;--mu:#8B8B90;--ln:rgba(255,255,255,.07);--pl:#EBEBED;--plt:#000;--up:#3DD07A;--dn:#F2504B;--or:#F2A65D;--fd:"Figtree",system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+#ph{--bg:#000;--c1:#111112;--c2:#1E1E20;--tx:#fff;--mu:#8B8B90;--ln:rgba(255,255,255,.07);--pl:#EBEBED;--plt:#000;--up:#3DD07A;--dn:#F2504B;--or:#F2A65D;--fd:"Sora","Inter",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 #ph.lt{--bg:#fff;--c1:#F3F3F4;--c2:#E7E7E9;--tx:#000;--mu:#77777C;--ln:rgba(0,0,0,.07);--pl:#111;--plt:#fff;--up:#16A34A;--dn:#DC2626;--or:#E08A35}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--pg);color:#F5F3EF;font:15px/1.4 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--pg);color:#F5F3EF;font:15px/1.4 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:2px solid #888;outline-offset:2px}
@@ -82,17 +82,17 @@ body{-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;us
 .scr::-webkit-scrollbar{display:none}
 .lbl{color:var(--mu);font-size:15px;font-weight:700;margin:10px 0 4px}
 .big{font-family:var(--fd);font-size:34px;line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.big small{font-family:"Figtree",sans-serif;font-size:14px;font-weight:600;letter-spacing:0}
+.big small{font-family:"Inter",sans-serif;font-size:14px;font-weight:600;letter-spacing:0}
 .up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}
 .tri{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .tri svg{flex:none}
 .rng{display:flex;gap:2px;margin:16px 0 4px}
 .rng button{padding:7px 12px;border-radius:10px;font-size:14px;font-weight:700;color:var(--mu)}
 .rng button.on{background:var(--c1);color:var(--tx)}
-.chart{position:relative;height:190px;margin:6px -20px 0;touch-action:pan-y}
+.chart{position:relative;height:200px;margin:6px -20px 0;touch-action:pan-y}
 .chart svg{width:100%;height:100%;display:block}
-.chart .dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--tx)}
-.chart .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--tx);opacity:.5;animation:pl 2s ease infinite}
+.chart .dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--or)}
+.chart .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--or);opacity:.6;animation:pl 2s ease infinite}
 .chart .vl{position:absolute;top:0;bottom:0;width:1px;background:var(--mu);opacity:0;pointer-events:none}
 .chart.sc .dot::after{display:none}
 .hs{display:flex;gap:8px;overflow-x:auto;margin:18px -20px 0;padding:0 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -200,6 +200,26 @@ body{-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;us
 @keyframes spl{to{opacity:0;visibility:hidden}}
 .splash .logo{animation:lg 1s var(--ease) both}
 @keyframes lg{from{opacity:0;transform:scale(.82);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.sub{color:var(--mu);margin:4px 0 0;font-size:14px;font-weight:500}
+.code{font-family:var(--fd);font-weight:600;font-size:15px;letter-spacing:.01em}
+.row .t .act{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-left:8px;vertical-align:middle}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px;padding:16px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.kpi span{display:block;color:var(--mu);font-size:12.5px;font-weight:500;margin-bottom:4px}.kpi b{font-family:var(--fd);font-size:18px;font-weight:600}.kpi small{color:var(--mu);font-size:12px}
+.doc{position:absolute;inset:0;z-index:40;background:var(--dbg);display:flex;flex-direction:column;animation:up .3s var(--ease);--dbg:#ECECEE}
+.doc .ib{color:#111}
+.paper{flex:1;overflow-y:auto;margin:0 12px;background:#fff;color:#111;border-radius:14px 14px 0 0;padding:26px 22px 40px;font-size:13.5px;line-height:1.55;box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.paper .dh{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:2px solid #111}
+.paper .dh .logo svg{height:30px;fill:#E08A35}.paper .dk1{margin:0;font-family:var(--fd);font-weight:700;font-size:15px}.paper .dk2{margin:0;color:#666;font-size:12px}
+.paper h2{font-family:var(--fd);font-size:21px;font-weight:600;letter-spacing:-.01em;margin:18px 0 4px}
+.paper .dm{color:#777;font-size:11.5px;margin:0 0 14px}
+.paper h3{font-family:var(--fd);font-size:14px;font-weight:600;margin:20px 0 8px}
+.paper p{margin:0 0 10px}
+.paper table{width:100%;border-collapse:collapse;font-size:13px}.paper td{padding:8px 0;border-bottom:1px solid #eee;vertical-align:top}.paper td:last-child{text-align:right;font-weight:600;padding-left:12px}
+.paper .scale{display:flex;gap:4px;margin:4px 0 8px}.paper .scale i{flex:1;height:30px;border-radius:6px;background:#eee;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:13px;color:#888}.paper .scale i.on{background:#111;color:#fff}
+.paper .dn2{color:#888;font-size:11.5px}
+.paper .seal{display:flex;align-items:center;gap:12px;margin:18px 0 10px;padding:14px;border:1.5px solid #111;border-radius:12px}.paper .seal .logo svg{height:34px;fill:#E08A35}.paper .seal b{display:block;font-family:var(--fd);font-size:14px}.paper .seal span{color:#666;font-size:12px}
+.paper .up{color:#16A34A}.paper .dn{color:#DC2626}
+.paper .foot{color:#999;font-size:11px;margin-top:26px;border-top:1px solid #eee;padding-top:10px}
 .empty{text-align:center;padding:30px 10px;color:var(--mu);font-weight:600}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @keyframes fd{from{opacity:0}}
@@ -261,9 +281,9 @@ function stats(e){if(STC[e.id])return STC[e.id];const A=ser(e.id,e.t),a1=cut(A,'
  return STC[e.id]={t,n,wr:W/n,pf:L?W*e.R/L:0,aw:e.R*u,al:u,at:t/n,ls,sh:sd?mu/sd*Math.sqrt(252):0,dd:mdd(a1)*100,mret,best:Math.max(...last12)*100,worst:Math.min(...last12)*100,ytd:chg(A.slice(y0-1))*100,tr}}
 
 /* ===== stato ===== */
-const fresh=()=>({scr:'welcome',back:[],user:0,paid:0,name:'',mail:'',r:0,act:[],pend:[],risk:{},fol:[],bill:'y',plan:null,own:0,alt:0,c1:0,c2:0,mkt:0,c3:0,now:0,flt:'all',sort:'r',per:'1M',str:null,rng:'1A',hrng:'1A',theme:'dark',notif:1,lim:20,upd:1,pause:0,sh:null,arg:null,boot:0,q:'',toast:null});
+const fresh=()=>({scr:'welcome',back:[],user:0,paid:0,name:'',mail:'',r:0,act:[],pend:[],risk:{},fol:[],bill:'y',plan:null,own:0,alt:0,c1:0,c2:0,mkt:0,c3:0,now:0,flt:'all',sort:'r',per:'1M',str:null,rng:'1A',hrng:'1A',theme:'dark',doc:null,notif:1,lim:20,upd:1,pause:0,sh:null,arg:null,boot:0,q:'',toast:null});
 let saved={};try{saved=JSON.parse(localStorage.getItem('mito-app-v4')||'{}')}catch(e){}
-let S=Object.assign(fresh(),saved,window.claude?.hot?.data||{});S.sh=null;S.toast=null;if(S.scr==='boot')S.scr=S.paid?'home':'home';
+let S=Object.assign(fresh(),saved,window.claude?.hot?.data||{});S.sh=null;S.toast=null;S.doc=null;if(S.scr==='boot')S.scr=S.paid?'home':'home';
 window.claude?.hot?.snapshot?.(()=>S);
 
 const E=id=>EAS.find(e=>e.id===id);
@@ -317,13 +337,17 @@ const STARS=(()=>{const r=rnd(42);let c='';for(let i=0;i<90;i++){const x=(r()*10
 
 /* ===== grafico con dito ===== */
 const CH={};
-function chart(a,lab,key,val,off){const mn=Math.min(...a),mx=Math.max(...a),pad=.1,H=230,W=390,y=v=>((1-pad)-((v-mn)/(mx-mn||1))*(1-2*pad))*H;const pts=a.map((v,i)=>[i/(a.length-1)*(W-12),y(v)]);const d=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');const by=y(a[0]).toFixed(1);const L=pts[pts.length-1];
- CH[key]={a,pts,val,off,W,H};
- return `<div class="chart" data-k="${key}" role="img" aria-label="${lab}. Trascina per vedere i valori."><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" y1="${by}" x2="${W}" y2="${by}" stroke="var(--mu)" stroke-width="2.2" stroke-dasharray="0.1 9" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".7"/><path d="${d}" fill="none" style="stroke:var(--tx)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="vl"></span><span class="dot" style="left:${L[0]/W*100}%;top:${L[1]/H*100}%"></span></div>`}
-function bindCharts(){app.querySelectorAll('.chart[data-k]').forEach(el=>{const c=CH[el.dataset.k],v=app.querySelector('[data-sv]'),s=app.querySelector('[data-ss]'),v0=v?v.innerHTML:'',s0=s?s.innerHTML:'',dot=el.querySelector('.dot'),ln=el.querySelector('.vl'),L=c.pts[c.pts.length-1];
- const put=(p,on)=>{dot.style.left=p[0]/c.W*100+'%';dot.style.top=p[1]/c.H*100+'%';ln.style.left=p[0]/c.W*100+'%';ln.style.opacity=on?1:0;el.classList.toggle('sc',on)};
- const mv=ev=>{const r=el.getBoundingClientRect(),f=Math.max(0,Math.min(1,(ev.clientX-r.left)/(r.width*(c.W-12)/c.W))),i=Math.round(f*(c.a.length-1));put(c.pts[i],1);if(v)v.innerHTML=c.val(i);if(s)s.textContent=fD(DATES[c.off+i])};
- const lv=()=>{put(L,0);if(v)v.innerHTML=v0;if(s)s.innerHTML=s0};
+function smooth(a,n){if(a.length<=n)return a.map((v,i)=>[i,v]);const out=[],step=(a.length-1)/(n-1);for(let k=0;k<n;k++){const c=k*step,lo=Math.max(0,Math.floor(c-step/2)),hi=Math.min(a.length-1,Math.ceil(c+step/2));let s=0,m=0;for(let i=lo;i<=hi;i++){s+=a[i];m++}out.push([Math.round(c),k===0?a[0]:k===n-1?a[a.length-1]:s/m])}return out}
+function cr(P){let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2,t=.18;d+=`C${(p1[0]+(p2[0]-p0[0])*t).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])*t).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])*t).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])*t).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return d}
+function chart(a,lab,key,val,off){const H=200,W=390,R=14,sm=smooth(a,Math.min(72,a.length)),vs=sm.map(q=>q[1]),mn=Math.min(...vs),mx=Math.max(...vs),pad=.14,y=v=>((1-pad)-((v-mn)/(mx-mn||1))*(1-2*pad))*H,x=i=>i/(a.length-1)*(W-R);
+ const P=sm.map(q=>[x(q[0]),y(q[1])]),d=cr(P),by=y(a[0]).toFixed(1),L=P[P.length-1],up=a[a.length-1]>=a[0];
+ const pts=a.map((v,i)=>[x(i),Math.max(0,Math.min(H,y(v)))]);CH[key]={a,pts,P,val,off,W,H};
+ return `<div class="chart" data-k="${key}" role="img" aria-label="${lab}. Trascina per vedere i valori."><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="g${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--tx)" stop-opacity=".14"/><stop offset="1" stop-color="var(--tx)" stop-opacity="0"/></linearGradient></defs><path d="${d}L${L[0].toFixed(1)} ${H}L0 ${H}Z" fill="url(#g${key})"/><line x1="0" y1="${by}" x2="${W}" y2="${by}" stroke="var(--mu)" stroke-width="2" stroke-dasharray="0.1 8" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".6"/><path d="${d}" fill="none" style="stroke:var(--tx)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span class="vl"></span><span class="dot" style="left:${L[0]/W*100}%;top:${L[1]/H*100}%"></span></div>`}
+function bindCharts(){app.querySelectorAll('.chart[data-k]').forEach(el=>{const c=CH[el.dataset.k],v=app.querySelector('[data-sv]'),s=app.querySelector('[data-ss]'),v0=v?v.innerHTML:'',s0=s?s.innerHTML:'',dot=el.querySelector('.dot'),ln=el.querySelector('.vl'),L=c.P[c.P.length-1];
+ const yAt=xx=>{const P=c.P;for(let i=1;i<P.length;i++)if(P[i][0]>=xx){const t=(xx-P[i-1][0])/((P[i][0]-P[i-1][0])||1);return P[i-1][1]+(P[i][1]-P[i-1][1])*t}return P[P.length-1][1]};
+ const put=(xx,yy,on)=>{dot.style.left=xx/c.W*100+'%';dot.style.top=yy/c.H*100+'%';ln.style.left=xx/c.W*100+'%';ln.style.opacity=on?1:0;el.classList.toggle('sc',on)};
+ const mv=ev=>{const r=el.getBoundingClientRect(),f=Math.max(0,Math.min(1,(ev.clientX-r.left)/(r.width*(c.W-14)/c.W))),i=Math.round(f*(c.a.length-1)),xx=f*(c.W-14);put(xx,yAt(xx),1);if(v)v.innerHTML=c.val(i);if(s)s.textContent=fD(DATES[c.off+i])};
+ const lv=()=>{put(L[0],L[1],0);if(v)v.innerHTML=v0;if(s)s.innerHTML=s0};
  el.addEventListener('pointerdown',mv);el.addEventListener('pointermove',mv);el.addEventListener('pointerleave',lv);el.addEventListener('pointerup',lv);el.addEventListener('pointercancel',lv)})}
 
 /* ===== intestazione con titoli-scheda ===== */
@@ -344,24 +368,18 @@ function reg(){const st=[
 
 function home(){
  if(!S.paid){const top3=EAS.slice().sort((a,b)=>stats(b).t-stats(a).t).slice(0,3);
-  return {top:head(),body:`<p class="lbl">Totale</p><p class="big">0,00 €</p><p class="mu" style="margin:4px 0 0;font-weight:600">Nessuna strategia attiva</p>
-  <div class="promo"><h4>Accendi la tua macchina</h4><p>Attiva le strategie sul tuo conto MT5. Da ${eur(from())} al mese, licenza inclusa.</p>${slots(4,S.pend.length)}<button class="pill or c" style="height:46px" data-a="go" data-v="plan">Scegli il piano</button></div>
-  <div class="hs"><button class="hc" data-a="go0" data-v="strats"><span>Strategie</span><b>${EAS.length}</b></button><button class="hc" data-a="sh" data-v="fols"><span>Seguite</span><b>${S.fol.length}</b></button><button class="hc" data-a="sh" data-v="how"><span>Come funziona</span><b>${ic('chev',20)}</b></button><button class="hc" data-a="sh" data-v="src"><span>Conti reali</span><b>Verificati</b></button></div>
-  ${sh('In evidenza',dd('12 mesi','noop'))}${top3.map(e=>stRow(e,'1A')).join('')}
-  <p class="disc">I rendimenti provengono da conti reali di verifica MI.TO, costi del broker inclusi. <b>I rendimenti passati non sono indicativi dei risultati futuri.</b> Nel prototipo i numeri sono di esempio.</p>`,fab:1}}
+  return {top:head(),body:`<p class="lbl">Totale</p><p class="big">0,00 €</p><p class="sub">Nessuna strategia attiva</p>
+  <div class="promo"><h4>Accendi la tua macchina</h4><p>Le strategie MI.TO sul tuo conto MT5. Da ${eur(from())} al mese.</p><button class="pill c" style="height:46px;margin-top:6px" data-a="go" data-v="plan">Scegli il piano</button></div>
+  ${sh('In evidenza',`<button class="dd" data-a="go0" data-v="strats">Tutte ${ic('chev',16)}</button>`)}${top3.map(e=>stRow(e,'1A')).join('')}
+  <p class="disc">Risultati di conti reali di verifica, costi inclusi. I rendimenti passati non sono indicativi dei risultati futuri. Nel prototipo i numeri sono di esempio.</p>`,fab:1}}
  const A=ser('pf',.112),a=cut(A,S.hrng),bal=12480.22,d=bal*(1-a[0]/a[a.length-1]),p=P(),off=A.length-a.length;
- const mk={};S.act.forEach(id=>{const c=E(id).cat;mk[c]=(mk[c]||0)+1});
- const all=S.act.flatMap(id=>stats(E(id)).tr.slice(0,3).map(x=>({...x,e:E(id)}))).sort((x,y)=>y.d-x.d).slice(0,4);
- const per=S.per==='1M'?'Ultimo mese':'Ultimi 12 mesi';
- return {top:head(),body:`<p class="lbl">Totale</p><p class="big"><span data-sv>${eur(bal)}</span><small>${ec(d)}</small></p><p class="mu" style="margin:2px 0 0;font-weight:600" data-ss>${{'1S':'Ultima settimana','1M':'Ultimo mese','6M':'Ultimi 6 mesi','1A':'Ultimi 12 mesi','Max':'Dall’inizio'}[S.hrng]}</p>
+ return {top:head(),body:`<p class="lbl">Totale</p><p class="big"><span data-sv>${eur(bal)}</span><small>${ec(d)}</small></p><p class="sub" data-ss>${{'1S':'Ultima settimana','1M':'Ultimo mese','6M':'Ultimi 6 mesi','1A':'Ultimi 12 mesi','Max':'Dall’inizio'}[S.hrng]}</p>
  ${rng('hrng',['1S','1M','6M','1A','Max'])}${chart(a,'Andamento del portafoglio','h',i=>eur(bal*a[i]/a[a.length-1]),off)}
- <div class="hs"><button class="hc" data-a="sh" data-v="mach"><span>Macchina</span><b><span class="live${S.pause?' paused':''}"></span>${S.pause?'In pausa':'Attiva'}</b></button><button class="hc" data-a="go0" data-v="strats"><span>Slot</span><b>${S.act.length} di ${p.slots}</b></button><button class="hc" data-a="sh" data-v="pac"><span>Piano d’accumulo</span><b>${ic('plus',20)}</b></button>${S.upd?`<button class="hc" data-a="sh" data-v="upd"><span>Aggiornamento</span><b><span class="live" style="animation:none"></span>1.3</b></button>`:''}<button class="hc" data-a="sh" data-v="log"><span>Attività</span><b>4</b></button></div>
- ${sh('Strategie',dd(per,'per'))}${S.act.map(id=>{const e=E(id),r=chg(cut(ser(id,e.t),S.per))*rk(id)/2;return row({a:'open',v:id,t:e.code,s:`${e.mk} · rischio ${rk(id)}`,e:`${ec(5000*r)}<small>${sgn(r)}${n2(Math.abs(r*100),1)} %</small>`})}).join('')}${S.act.length<p.slots?row({a:'go0',v:'strats',t:'Aggiungi una strategia',s:`${p.slots-S.act.length} slot ${p.slots-S.act.length>1?'liberi':'libero'}`,e:ic('plus',20)}):''}
- ${sh('Esposizione',dd('Split','noop'))}${Object.keys(mk).map(c=>row({t:CATN[c],s:`${mk[c]} ${mk[c]>1?'strategie':'strategia'}`,e:`<span class="tri">${Math.round(mk[c]/S.act.length*100)} % ${ring(mk[c]/S.act.length)}</span>`})).join('')||'<p class="mu">Nessuna strategia attiva.</p>'}
- ${all.length?sh('Operazioni recenti')+all.map(x=>row({t:`${x.buy?'Acquisto':'Vendita'} · ${x.e.mk}`,s:`${x.e.code} · ${fD(x.d)}`,e:pc(x.res*rk(x.e.id)/2)})).join(''):''}
- <p class="disc">Saldo e operazioni letti in sola lettura dal tuo conto MT5. <b>I rendimenti passati non sono indicativi dei risultati futuri.</b> Nel prototipo i numeri sono di esempio.</p>`,fab:1}}
+ <div class="hs"><button class="hc" data-a="sh" data-v="mach"><span>Macchina</span><b><span class="live${S.pause?' paused':''}"></span>${S.pause?'In pausa':'Attiva'}</b></button><button class="hc" data-a="sh" data-v="pac"><span>Piano d’accumulo</span><b>${ic('plus',18)}</b></button><button class="hc" data-a="sh" data-v="log"><span>Attività</span><b>4${S.upd?' <span class="live" style="animation:none;background:var(--or)"></span>':''}</b></button></div>
+ ${sh('Strategie',dd(S.per==='1M'?'Ultimo mese':'12 mesi','per'))}${S.act.map(id=>{const e=E(id),r=chg(cut(ser(id,e.t),S.per))*rk(id)/2;return row({a:'open',v:id,t:e.code,s:`${e.mk} · rischio ${rk(id)}`,e:`${ec(5000*r)}`})}).join('')}${S.act.length<p.slots?row({a:'go0',v:'strats',t:'Aggiungi una strategia',s:`${p.slots-S.act.length} di ${p.slots} slot liberi`,e:ic('plus',18)}):''}
+ <p class="disc">Saldo letto in sola lettura dal tuo conto MT5. I rendimenti passati non sono indicativi dei risultati futuri. Nel prototipo i numeri sono di esempio.</p>`,fab:1}}
 
-function stRow(e,k){const s=stats(e),A=ser(e.id,e.t),x=chg(cut(A,k))*100,isA=S.act.includes(e.id);return row({a:'open',v:e.id,t:e.code+(isA?' <span class="badge" style="background:var(--c2);color:var(--tx)">Attiva</span>':''),s:`${e.mk} · ${e.tf}`,e:`${pc(x)}<small>Calo max ${n2(s.dd,1)} %</small>`})}
+function stRow(e,k){const A=ser(e.id,e.t),x=chg(cut(A,k))*100,isA=S.act.includes(e.id);return row({a:'open',v:e.id,t:e.code+(isA?'<span class="act"></span>':''),s:`${e.mk} · ${e.tf}`,e:pc(x)})}
 
 function strats(){const L=EAS.filter(e=>S.flt==='all'||e.cat===S.flt||(S.flt==='fol'&&S.fol.includes(e.id))).slice().sort((x,y)=>S.sort==='r'?stats(y).t-stats(x).t:S.sort==='d'?stats(x).dd-stats(y).dd:y.ops-x.ops);
  const SO={r:'Rendimento',d:'Calo minore',o:'Operazioni'};
@@ -373,26 +391,36 @@ function search(){const q=S.q.toLowerCase().trim(),L=EAS.filter(e=>!q||(e.code+'
  return {top:`<header class="top"><label class="srch">${ic('search',20)}<input id="f-q" type="search" placeholder="Strategia, mercato, logica" value="${esc(S.q)}" aria-label="Cerca" autocomplete="off"></label><button class="dd" style="color:var(--tx)" data-a="back">Annulla</button></header>`,
  body:`${sh(q?`${L.length} ${L.length===1?'risultato':'risultati'}`:'Più seguite')}${L.map(e=>stRow(e,'1A')).join('')||'<p class="empty">Nessun risultato.</p>'}`}}
 
+function riskIdx(e){const d=stats(e).dd;return d<3?2:d<4.5?3:d<6?4:d<8?5:6}
 function str(){const e=E(S.str),A=ser(e.id,e.t),a=cut(A,S.rng),s=stats(e),fol=S.fol.includes(e.id),isA=S.act.includes(e.id),off=A.length-a.length,x=chg(a)*100;
  const rl={'1S':'Ultima settimana','1M':'Ultimo mese','6M':'Ultimi 6 mesi','1A':'Ultimi 12 mesi','Max':'Dal '+FROM}[S.rng];
  let act;
- if(!S.paid)act=`<button class="pill or" data-a="lockAct" data-v="${e.id}">Attiva ${ic('lock',20)}</button>`;
+ if(!S.paid)act=`<button class="pill" data-a="lockAct" data-v="${e.id}">Attiva ${ic('lock',18)}</button>`;
  else if(isA)act=`<button class="pill dk c" data-a="deact" data-v="${e.id}">Disattiva</button>`;
- else act=`<button class="pill c" data-a="${S.act.length<P().slots?'sh':'sh'}" data-v="${S.act.length<P().slots?'risk':'full'}" data-arg="${e.id}">Attiva</button>`;
- const pos=isA?(()=>{const r=chg(cut(A,'1M'))*rk(e.id)/2;return sh('La tua posizione')+row({t:'Profitto, ultimo mese',e:ec(5000*r)})+row({t:'Rischio',e:`${rk(e.id)} · ${LVL[rk(e.id)-1]}`,a:'sh',v:'risk',arg:e.id})+row({t:'Conto',e:'Conto 1'})+row({t:'Operazioni aperte',e:s.tr[0].w?'1':'0'})})():'';
- return {top:`<header class="top">${bk}<span style="font-weight:800;font-size:17px">${e.code}</span><button class="ib" data-a="follow" data-v="${e.id}" aria-label="${fol?'Non seguire':'Segui'}" aria-pressed="${fol}">${ic('bell',24)}${fol?'<span class="bd"></span>':''}</button></header>`,
- body:`<p class="lbl" style="margin-top:4px">${e.mk} · ${e.tf}</p><p class="big"><span data-sv>${sgn(x)}${n2(Math.abs(x),1)} %</span></p><p class="mu" style="margin:2px 0 0;font-weight:600" data-ss>${rl} · conto reale</p>
+ else act=`<button class="pill c" data-a="sh" data-v="${S.act.length<P().slots?'risk':'full'}" data-arg="${e.id}">Attiva</button>`;
+ const pos=isA?(()=>{const r=chg(cut(A,'1M'))*rk(e.id)/2;return sh('La tua posizione')+row({t:'Profitto, ultimo mese',e:ec(5000*r)})+row({a:'sh',v:'risk',arg:e.id,t:'Rischio',e:`${rk(e.id)} · ${LVL[rk(e.id)-1]}`,chev:1})})():'';
+ const ri=riskIdx(e);
+ return {top:`<header class="top">${bk}<span class="code">${e.code}</span><button class="ib" data-a="follow" data-v="${e.id}" aria-label="${fol?'Non seguire':'Segui'}" aria-pressed="${fol}">${ic('bell',22)}${fol?'<span class="bd"></span>':''}</button></header>`,
+ body:`<p class="lbl" style="margin-top:2px">${e.mk} · ${e.logic}</p><p class="big"><span data-sv>${sgn(x)}${n2(Math.abs(x),1)} %</span></p><p class="sub" data-ss>${rl} · conto reale</p>
  ${rng('rng',['1S','1M','6M','1A','Max'])}${chart(a,'Andamento di '+e.code,'s',i=>sgn(a[i]/a[0]-1)+n2(Math.abs(a[i]/a[0]-1)*100,1)+' %',off)}
- <div class="hs"><div class="hc"><span>Calo massimo</span><b>${n2(s.dd,1)} %</b></div><div class="hc"><span>Profit factor</span><b>${n2(s.pf)}</b></div><div class="hc"><span>Vincenti</span><b>${n2(s.wr*100,0)} %</b></div><div class="hc"><span>Capitale minimo</span><b>${e.cap}</b></div><div class="hc"><span>Operazioni al mese</span><b>${e.ops}</b></div></div>
+ <div class="kpi"><div><span>Calo massimo</span><b>${n2(s.dd,1)} %</b></div><div><span>Profit factor</span><b>${n2(s.pf)}</b></div><div><span>Rischio</span><b>${ri}<small> /7</small></b></div></div>
  ${pos}
- ${sh('Rendimento')}${[['1 mese',chg(cut(A,'1M'))*100],['6 mesi',chg(cut(A,'6M'))*100],['Da inizio anno',s.ytd],['12 mesi',s.t],['Dal '+FROM,chg(A)*100]].map(r=>row({t:r[0],e:pc(r[1])})).join('')}
- ${sh('Analisi',`<span class="mu" style="font-weight:600">12 mesi</span>`)}<div class="grid2">${[['Sharpe',n2(s.sh)],['Media per operazione',sgn(s.at)+n2(Math.abs(s.at))+' %'],['Vincita media','+'+n2(s.aw)+' %'],['Perdita media','\u2212'+n2(s.al)+' %'],['Miglior mese',sgn(s.best)+n2(Math.abs(s.best),1)+' %'],['Peggior mese',sgn(s.worst)+n2(Math.abs(s.worst),1)+' %'],['Perdite di fila, max',s.ls],['Durata media',e.dur],['Operazioni',s.n],['Orari, ora italiana',e.hrs]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
- ${sh('Rendimenti mensili')}${months(e)}
- ${sh('Come funziona')}${[['Logica',e.logic],['Griglia',e.grid],['Martingala',e.mart],['Trailing stop',e.trail],['Take profit e stop loss',e.tpsl],['Rischio/rendimento',e.rr]].map(r=>row({t:r[0],e:`<span style="font-weight:600">${r[1]}</span>`})).join('')}
- ${sh('Ultime operazioni')}${s.tr.slice(0,5).map(t=>row({t:`${t.buy?'Acquisto':'Vendita'} · ${e.mk}`,s:fD(t.d),e:pc(t.res)})).join('')}
- ${sh('Conto di verifica')}${row({t:'Broker',e:'PU Prime · Standard'})}${row({t:'Attivo dal',e:FROM})}${row({t:'Costi inclusi',e:'Spread e swap'})}${row({t:'Aggiornato',e:'oggi, 21:40'})}
- <p class="disc">Risultati del conto reale di verifica, al netto di spread e swap. <b>I rendimenti passati non sono indicativi dei risultati futuri.</b> <button class="lk" data-a="sh" data-v="risk2" style="font-size:14px">Rischi</button></p>`,
- fabRaw:`<div class="fab"><button class="pill dk c" data-a="follow" data-v="${e.id}">${fol?ic('ok',20)+'&nbsp;Seguita':'Segui'}</button>${act}</div>`}}
+ ${sh('Documenti')}${row({a:'doc',v:'scheda',t:'Scheda prodotto',s:'Come funziona, rischio, costi',chev:1})}${row({a:'doc',v:'attestato',t:'Attestato del conto di verifica',s:'Conto reale PU Prime · dal '+FROM,chev:1})}${row({a:'doc',v:'rendiconto',t:'Rendiconto mensile',s:'Dicembre 2026',chev:1})}${row({a:'doc',v:'rischi',t:'Informativa sui rischi',chev:1})}
+ ${sh('Dati')}${row({a:'sh',v:'det',t:'Statistiche complete',s:'Analisi, mesi, operazioni',chev:1})}
+ <p class="disc">Risultati del conto reale di verifica, al netto di spread e swap. I rendimenti passati non sono indicativi dei risultati futuri.</p>`,
+ fabRaw:`<div class="fab"><button class="pill dk c" data-a="follow" data-v="${e.id}">${fol?ic('ok',18)+'&nbsp;Seguita':'Segui'}</button>${act}</div>`}}
+
+/* ===== documenti per prodotto ===== */
+function docView(k){const e=E(S.str),s=stats(e),ri=riskIdx(e),id='MT-'+(hs(e.code+k)%900000+100000);
+ const hd=(t,sub)=>`<div class="dh"><span class="logo"><svg viewBox="0 0 91.07 100" aria-hidden="true"><path fill-rule="evenodd" d="${LOGO_D}"/></svg></span><div><p class="dk1">MI.TO</p><p class="dk2">${sub}</p></div></div><h2>${t}</h2><p class="dm">${e.code} · ${e.mk} ${e.tf} · documento n. ${id} · aggiornato il 24 dic 2026</p>`;
+ const tb=r=>`<table>${r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table>`;
+ const scale=`<div class="scale">${[1,2,3,4,5,6,7].map(i=>`<i class="${i===ri?'on':''}">${i}</i>`).join('')}</div><p class="dn2">Rischio più basso ← → rischio più alto. Indice interno MI.TO calcolato sul calo massimo del conto reale, non è l’indicatore KID previsto dalla normativa PRIIPs.</p>`;
+ let b='';
+ if(k==='scheda')b=hd('Scheda prodotto','Documento informativo')+`<h3>Cos’è</h3><p>Software automatico (Expert Advisor) per MetaTrader 5, concesso in licenza. Opera sul conto del cliente con le impostazioni scelte dal cliente. MI.TO non gestisce il capitale e non decide le operazioni.</p><h3>Come funziona</h3>${tb([['Logica',e.logic],['Mercato e timeframe',e.mk+' · '+e.tf],['Orari, ora italiana',e.hrs],['Griglia',e.grid],['Martingala',e.mart],['Trailing stop',e.trail],['Take profit e stop loss',e.tpsl],['Rischio/rendimento',e.rr]])}<h3>Indice di rischio</h3>${scale}<h3>Costi</h3>${tb([['Licenza MI.TO','149 € l’anno, IVA inclusa'],['Macchina VPS','dal fornitore, da 9,06 € al mese'],['Costi del broker','spread e swap del tuo conto'],['Commissioni sul profitto','nessuna']])}<h3>Capitale minimo</h3><p>${e.cap} consigliati con rischio 2.</p>`;
+ if(k==='attestato')b=hd('Attestato del conto di verifica','Attestazione MI.TO')+`<p>MI.TO attesta che i risultati mostrati in app per ${e.code} provengono dal seguente conto reale, letto in sola lettura e aggiornato ogni giorno.</p>${tb([['Broker','PU Prime'],['Tipo di conto','Standard, commissione zero'],['Numero di conto','•••• '+(hs(e.code)%9000+1000)],['Server','PUPrime-Live'],['Attivo dal',FROM],['Capitale iniziale','10.000 €'],['Operazioni chiuse',String(s.n)],['Rendimento 12 mesi',sgn(s.t)+n2(Math.abs(s.t),1)+' %'],['Calo massimo 12 mesi',n2(s.dd,1)+' %'],['Costi inclusi','spread e swap reali']])}<div class="seal"><span class="logo"><svg viewBox="0 0 91.07 100" aria-hidden="true"><path fill-rule="evenodd" d="${LOGO_D}"/></svg></span><div><b>Verificato da MI.TO</b><span>Codice di controllo ${id}-${(hs(id)%9000+1000)}</span></div></div><p class="dn2">Attestazione interna di MI.TO, non revisione di una società terza.</p>`;
+ if(k==='rendiconto'){const v=s.mret['2026-11']||0;b=hd('Rendiconto mensile','Dicembre 2026')+`${tb([['Rendimento del mese',sgn(v)+n2(Math.abs(v*100),2)+' %'],['Rendimento da inizio anno',sgn(s.ytd)+n2(Math.abs(s.ytd),1)+' %'],['Operazioni del mese',String(e.ops)],['Operazioni vincenti',n2(s.wr*100,0)+' %'],['Calo massimo del mese',n2(s.dd/3,1)+' %']])}<h3>Ultime operazioni</h3>${tb(s.tr.slice(0,5).map(t=>[`${fD(t.d)} · ${t.buy?'Acquisto':'Vendita'}`,`<span class="${t.res>=0?'up':'dn'}">${sgn(t.res)}${n2(Math.abs(t.res),2)} %</span>`]))}`}
+ if(k==='rischi')b=hd('Informativa sui rischi','Leggi prima di attivare')+`<p>Il trading su CFD con leva comporta un rischio elevato di perdere rapidamente denaro. Puoi perdere tutto il capitale del conto.</p><p>Ogni strategia può attraversare periodi di perdita lunghi. ${e.code} ha avuto fino a ${s.ls} operazioni in perdita consecutive negli ultimi 12 mesi.</p><p>I risultati passati, anche di conti reali, non sono indicativi dei risultati futuri.</p><p>Usa solo capitale che puoi permetterti di perdere. Il limite di perdita del profilo ferma tutte le strategie oltre la soglia che scegli.</p>`;
+ return `<div class="doc" role="dialog" aria-modal="true" aria-label="Documento"><header class="top" style="background:var(--dbg)"><button class="ib" data-a="docClose" aria-label="Chiudi">${ic('x',22)}</button><span class="code" style="color:#111">PDF</span><span style="width:40px"></span></header><div class="paper">${b}<p class="foot">MI.TO · ${e.code} · documento n. ${id} · generato in app. Nel prototipo i dati sono di esempio.</p></div></div>`}
 
 function months(e){const s=stats(e);return [2026,2025].map(y=>{let tt=1,any=0;const cells=MES.map((m,i)=>{const v=s.mret[y+'-'+i];if(v==null)return `<div class="mo"><span>${m}</span><b class="mu">—</b></div>`;any=1;tt*=1+v;return `<div class="mo"><span>${m}</span><b class="${v>=0?'up':'dn'}">${sgn(v)}${n2(Math.abs(v*100),1)}</b></div>`}).join('');return any?`<div class="yh"><span>${y}</span><span class="${tt>=1?'up':'dn'}">${sgn(tt-1)}${n2(Math.abs((tt-1)*100),1)} %</span></div><div class="mg">${cells}</div>`:''}).join('')}
 
@@ -444,6 +472,7 @@ function sheet(){const k=S.sh,a=S.arg;let t='',b='',x='<button class="pill dk c"
  if(k==='plans'){t='Cosa c’è dentro';b=PLANS.map(p=>row({t:p.name,s:`${p.hw} · ${p.v.map(v=>v.n).join(' o ')}`,e:`${p.slots} strategie<small>${p.acc} ${p.acc>1?'conti':'conto'}</small>`})).join('')+'<p>Macchina Windows con MetaTrader 5 già installato. La licenza MI.TO è inclusa nel prezzo.</p>'}
  if(k==='vend'){const p=P();t='Fornitore';b=srt(p).map((v,i)=>row({a:'alt',v:i,t:v.n+((S.alt?1:0)===i?' '+ic('ok',16):''),s:i?'Alternativa':'Più conveniente',e:eur(v[S.bill]*FX)})).join('')}
  if(k==='mach'){const p=P();t='La tua macchina';b=row({t:'Stato',e:`<span class="tri"><span class="live${S.pause?' paused':''}"></span>${S.pause?'In pausa':'In funzione'}</span>`})+row({t:'Fornitore',e:S.own?'La tua VPS':V(p).n})+row({t:'Potenza',e:p.hw})+row({t:'Slot',e:slots(p.slots,S.act.length)})+row({t:'Ultimo controllo',e:'adesso'});x=`<button class="pill ${S.pause?'':'dk'} c" data-a="pause">${S.pause?'Riavvia tutto':'Metti in pausa tutto'}</button><button class="pill dk c" data-a="close">Chiudi</button>`}
+ if(k==='det'){const e=E(S.str),s2=stats(e);t='Statistiche · '+e.code;b=`<div class="grid2">${[['Sharpe',n2(s2.sh)],['Vincenti',n2(s2.wr*100,0)+' %'],['Media per operazione',sgn(s2.at)+n2(Math.abs(s2.at))+' %'],['Perdite di fila, max',s2.ls],['Vincita media','+'+n2(s2.aw)+' %'],['Perdita media','\u2212'+n2(s2.al)+' %'],['Miglior mese',sgn(s2.best)+n2(Math.abs(s2.best),1)+' %'],['Peggior mese',sgn(s2.worst)+n2(Math.abs(s2.worst),1)+' %'],['Operazioni, 12 mesi',s2.n],['Durata media',e.dur]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div><p style="color:var(--tx);font-weight:700;margin-top:8px">Rendimenti mensili</p>${months(e)}`}
  if(k==='fols'){t='Seguite';b=S.fol.length?S.fol.map(id=>stRow(E(id),'1A')).join(''):'<p>Tocca la campanella in una strategia per seguirla e ricevere le notifiche.</p>'}
  if(k==='pac'){t='Piano d’accumulo';b='<p>Un promemoria mensile per versare sul tuo conto broker. MI.TO non incassa e non sposta il tuo capitale.</p>';x='<button class="pill c" data-a="close">Imposta promemoria</button>'}
  if(k==='upd'){t='Aggiornamento 1.3';b=ul(['MT-AU-002: filtro sullo spread più preciso alla riapertura del lunedì.','Nessun cambio di logica.','Si installa solo se lo accetti.']);x=`<button class="pill c" data-a="updOk">Installa</button><button class="pill dk c" data-a="close">Più tardi</button>`}
@@ -464,6 +493,7 @@ function draw(){
  if(f.raw)h=f.raw;else{h=(f.top||'')+`<main class="scr" style="${f.dock?'padding-bottom:140px':''}">${f.body}</main>`;
   if(f.dock)h+=`<div class="fab col" style="flex-direction:column;gap:0">${f.dock}</div>`;else if(f.fabRaw)h+=f.fabRaw;else if(f.fab)h+=fab()}
  if(S.sh)h+=sheet();
+ if(S.doc&&S.scr==='str')h+=docView(S.doc);
  if(S.toast)h+=`<div class="toast" role="status"><span class="live"></span>${S.toast}</div>`;
  if(!draw.sp){draw.sp=1;h+=`<div class="splash" aria-hidden="true">${wm(0,1)}</div>`}
  app.innerHTML=h;
@@ -496,6 +526,8 @@ app.addEventListener('click',ev=>{
   case 'per':S.per=S.per==='1M'?'1A':'1M';draw();break;
   case 'sort':S.sort={r:'d',d:'o',o:'r'}[S.sort];draw();break;
   case 'noop':break;
+  case 'doc':S.doc=v;draw();app.querySelector('.paper')?.scrollTo(0,0);break;
+  case 'docClose':S.doc=null;draw();break;
   case 'tg':S[v]=S[v]?0:1;if(v==='own')S.alt=0;draw();break;
   case 'sh':S.sh=v;S.arg=el.dataset.arg||null;draw();break;
   case 'close':case 'ovl':S.sh=null;draw();break;
