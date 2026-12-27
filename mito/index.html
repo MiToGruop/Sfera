@@ -243,6 +243,56 @@ body{-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;us
 @keyframes fd{from{opacity:0}}
 </style>
 
+<style>
+/* Misure fluide: tutto si adatta all'altezza e alla larghezza reali del telefono (unità del contenitore #ph) */
+#ph{container-type:size;--gx:clamp(16px,5.2cqw,26px);--vy:clamp(.82,calc(100cqh / 844px),1.12)}
+.top{padding:calc(env(safe-area-inset-top) + clamp(8px,2.4cqh,26px)) var(--gx) clamp(4px,1cqh,10px);min-height:0}
+.scr{padding:2px var(--gx) calc(clamp(84px,12cqh,110px) + env(safe-area-inset-bottom))}
+.fab{padding:clamp(8px,1.4cqh,14px) var(--gx) calc(clamp(10px,1.8cqh,18px) + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.tt{gap:clamp(10px,3.6cqw,18px)}
+.tt button{font-size:clamp(19px,5.8cqw,26px)}
+.av{width:clamp(32px,9.4cqw,40px);height:clamp(32px,9.4cqw,40px);font-size:clamp(13px,3.6cqw,15px)}
+.lbl{font-size:clamp(13px,3.7cqw,15px);margin:clamp(6px,1.4cqh,14px) 0 3px}
+.big{font-size:clamp(28px,8.8cqw,40px)}
+.big small{font-size:clamp(12px,3.5cqw,15px)}
+.sub{font-size:clamp(12.5px,3.5cqw,15px)}
+.rng{margin:clamp(10px,2cqh,20px) 0 clamp(2px,.6cqh,6px)}
+.rng button{font-size:clamp(12.5px,3.5cqw,15px);padding:clamp(5px,.9cqh,9px) clamp(9px,3cqw,14px)}
+.chart{height:clamp(140px,24cqh,280px);margin:clamp(4px,1cqh,10px) calc(var(--gx) * -1) 0}
+.duo{margin-top:clamp(10px,2cqh,20px)}
+.duo button{height:clamp(42px,5.6cqh,54px);font-size:clamp(12.5px,3.5cqw,15px)}
+.sh{margin:clamp(18px,3.4cqh,34px) 0 2px}
+.sh h3{font-size:clamp(16px,4.6cqw,20px)}
+.dd{font-size:clamp(12.5px,3.5cqw,15px)}
+.row{min-height:clamp(52px,7.2cqh,68px);padding:clamp(9px,1.4cqh,14px) 0}
+.row .t{font-size:clamp(14.5px,4.1cqw,17px)}
+.row .s{font-size:clamp(12.5px,3.5cqw,15px)}
+.row .e{font-size:clamp(14.5px,4.1cqw,17px)}
+.pill{height:clamp(48px,6.4cqh,58px);font-size:clamp(14.5px,4.1cqw,17px);padding:0 clamp(14px,5cqw,22px)}
+.hs{margin:clamp(12px,2.2cqh,22px) calc(var(--gx) * -1) 0;padding:0 var(--gx)}
+.chips{margin:clamp(10px,1.8cqh,18px) calc(var(--gx) * -1) 0;padding:0 var(--gx)}
+.chips button{font-size:clamp(12.5px,3.5cqw,15px);padding:clamp(6px,1cqh,10px) clamp(11px,3.6cqw,16px)}
+.promo{padding:clamp(16px,4.6cqw,24px);margin-top:clamp(14px,2.4cqh,24px)}
+.promo h4{font-size:clamp(17px,5cqw,22px)}
+.promo p{font-size:clamp(12.5px,3.6cqw,15px)}
+.kpi{margin:clamp(12px,2.2cqh,22px) 0 4px;padding:clamp(12px,2cqh,18px) 0}
+.kpi b{font-size:clamp(16px,4.6cqw,20px)}
+.disc{font-size:clamp(11px,3.1cqw,13px);margin-top:clamp(22px,4cqh,40px)}
+.q{font-size:clamp(23px,7cqw,30px)}
+.qs{font-size:clamp(13px,3.8cqw,16px)}
+.fld{height:clamp(48px,6.4cqh,58px);font-size:clamp(15px,4.2cqw,17px)}
+.hero{padding:calc(env(safe-area-inset-top) + clamp(16px,3cqh,32px)) var(--gx) calc(clamp(14px,2.4cqh,24px) + env(safe-area-inset-bottom));gap:clamp(12px,2cqh,20px)}
+.hero h1{font-size:clamp(27px,8.2cqw,36px)}
+.logo.xl svg{height:clamp(70px,11cqh,110px)}
+.plan{padding:clamp(13px,1.9cqh,18px) clamp(14px,4.4cqw,20px)}
+.paper{margin:0 clamp(8px,3cqw,14px)}
+.me{margin:clamp(2px,1cqh,10px) 0 4px}
+.gl{margin:clamp(18px,3cqh,30px) 4px 8px}
+.grp{padding:0 clamp(12px,4cqw,18px)}
+.sheet{padding:10px var(--gx) calc(clamp(16px,2.6cqh,24px) + env(safe-area-inset-bottom))}
+.toast{left:var(--gx);right:var(--gx);bottom:calc(clamp(76px,11cqh,100px) + env(safe-area-inset-bottom))}
+@container (max-height:700px){.chart{height:clamp(130px,22cqh,180px)}.hs .hc{height:84px}}
+</style>
 <script>
 {
 'use strict';
