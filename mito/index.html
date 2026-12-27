@@ -293,6 +293,66 @@ body{-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;us
 .toast{left:var(--gx);right:var(--gx);bottom:calc(clamp(76px,11cqh,100px) + env(safe-area-inset-bottom))}
 @container (max-height:700px){.chart{height:clamp(130px,22cqh,180px)}.hs .hc{height:84px}}
 </style>
+<style>
+/* ===== Versione per PC: stesso file, si attiva sugli schermi larghi ===== */
+.colA,.colB{display:contents}
+@media (min-width:900px){
+ #side{display:none!important}
+ html,body{height:100%;overflow:hidden}
+ #stage{padding:0;display:block;height:100vh}
+ #ph{width:100vw;height:100vh;max-height:none;border-radius:0;box-shadow:none}
+}
+@container (min-width:900px){
+ #app{--W:1160px;--px:max(32px,calc((100cqw - var(--W)) / 2))}
+ .top{padding:28px var(--px) 14px;min-height:0;border-bottom:1px solid var(--ln)}
+ .tt button{font-size:22px}
+ .scr{padding:28px var(--px) 60px;scrollbar-width:thin}
+ .scr.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);column-gap:56px;align-content:start}
+ .scr.two .colA,.scr.two .colB{display:block;min-width:0}
+ .scr.two .colB{padding-top:6px}
+ .scr.two .colB>.sh:first-child{margin-top:0}
+ .scr.s-strats,.scr.s-prof,.scr.s-search{padding-left:max(32px,calc((100cqw - 760px) / 2));padding-right:max(32px,calc((100cqw - 760px) / 2))}
+ .scr.s-reg,.scr.s-plan,.scr.s-sum,.scr.s-conn{padding-left:max(32px,calc((100cqw - 520px) / 2));padding-right:max(32px,calc((100cqw - 520px) / 2));padding-bottom:150px}
+ .big{font-size:44px}.lbl{font-size:15px;margin-top:4px}.sub{font-size:15px}
+ .chart{height:clamp(260px,38cqh,420px);margin:12px 0 0}
+ .rng button{font-size:14px}
+ .row{min-height:60px;padding:12px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:12px;transition:background .15s}
+ button.row:hover{background:var(--c1)}
+ .grp .row{margin:0;width:100%;border-radius:0}
+ .grp button.row:hover{background:transparent;opacity:.8}
+ .row .t,.row .e{font-size:15.5px}.row .s{font-size:13.5px}
+ .sh h3{font-size:18px}.dd{font-size:14px}
+ .duo button{height:48px;font-size:14px}.duo button:hover,.hc:hover{background:var(--c2)}
+ .promo{padding:28px}.promo h4{font-size:22px}.promo p{font-size:15px}
+ .wmk svg{height:260px}
+ .kpi b{font-size:20px}
+ /* Cerca e Sblocca salgono nella barra in alto, come nella versione web di TR */
+ .fab{top:20px;bottom:auto;left:auto;right:calc(var(--px) + 60px);width:auto;padding:0;background:none;gap:10px}
+ .fab .pill{flex:none;width:170px;height:44px;font-size:14.5px;border-radius:14px}
+ .fab .pill:hover{filter:brightness(.92)}
+ #app[data-scr="str"] .fab{right:calc(var(--px) + 52px)}
+ .fab.col{top:auto;bottom:32px;left:50%;right:auto;transform:translateX(-50%);width:520px;flex-direction:column;background:none}
+ .fab.col .pill{width:100%;height:52px}
+ /* finestre centrate al posto dei pannelli dal basso */
+ .ov{align-items:center;justify-content:center}
+ .sheet{width:480px;max-height:80vh;border-radius:24px;padding:10px 28px 26px}
+ .sheet .gr{display:none}
+ .doc{left:50%;width:min(820px,100cqw);transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}
+ .paper{padding:44px 56px 60px;font-size:14px}
+ .toast{left:auto;right:var(--px);width:360px;bottom:28px}
+ /* benvenuto su due metà */
+ .hero{flex-direction:row;align-items:center;padding:0 var(--px);gap:80px}
+ .hero>div:first-child{flex:1!important;justify-content:center}
+ .hero>div:nth-child(2),.hero>div:nth-child(3){flex:1}
+ .hero{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;row-gap:28px}
+ .hero>div:first-child{grid-row:1 / span 2}
+ .hero h1{font-size:48px}
+ .hero .pill{max-width:380px}
+ .logo.xl svg{height:180px}
+ .boot{max-width:520px;margin:0 auto;width:100%}
+ .q{font-size:32px}
+}
+</style>
 <script>
 {
 'use strict';
@@ -437,16 +497,16 @@ function reg(){const st=[
 
 function home(){
  if(!S.paid){const top3=EAS.slice().sort((a,b)=>stats(b).t-stats(a).t).slice(0,3);
-  return {top:head(),body:`<p class="lbl">Totale</p><p class="big">0,00 €</p><p class="sub">Nessuna strategia attiva</p>
-  <div class="promo"><span class="wmk" aria-hidden="true"><svg viewBox="0 0 91.07 100"><path fill-rule="evenodd" d="${LOGO_D}"/></svg></span><h4>Accendi la tua macchina</h4><p>Le strategie MI.TO sul tuo conto MT5. Da ${eur(from())} al mese.</p><button class="pill c" style="height:46px;margin-top:6px" data-a="go" data-v="plan">Scegli il piano</button></div>
+  return {top:head(),body:`<div class="colA"><p class="lbl">Totale</p><p class="big">0,00 €</p><p class="sub">Nessuna strategia attiva</p>
+  <div class="promo"><span class="wmk" aria-hidden="true"><svg viewBox="0 0 91.07 100"><path fill-rule="evenodd" d="${LOGO_D}"/></svg></span><h4>Accendi la tua macchina</h4><p>Le strategie MI.TO sul tuo conto MT5. Da ${eur(from())} al mese.</p><button class="pill c" style="height:46px;margin-top:6px" data-a="go" data-v="plan">Scegli il piano</button></div></div><div class="colB">
   ${sh('In evidenza',`<button class="dd" data-a="go0" data-v="strats">Tutte ${ic('chev',16)}</button>`)}${top3.map(e=>stRow(e,'1A')).join('')}
-  <p class="disc">Risultati di conti reali di verifica, costi inclusi. I rendimenti passati non sono indicativi dei risultati futuri. Nel prototipo i numeri sono di esempio.</p>`,fab:1}}
+  <p class="disc">Risultati di conti reali di verifica, costi inclusi. I rendimenti passati non sono indicativi dei risultati futuri. Nel prototipo i numeri sono di esempio.</p></div>`,fab:1}}
  const A=ser('pf',.112),a=cut(A,S.hrng),bal=12480.22,d=bal*(1-a[0]/a[a.length-1]),p=P(),off=A.length-a.length;
- return {top:head(),body:`<p class="lbl">Totale</p><p class="big"><span data-sv>${eur(bal)}</span><small>${ec(d)}</small></p><p class="sub" data-ss>${{'1S':'Ultima settimana','1M':'Ultimo mese','6M':'Ultimi 6 mesi','1A':'Ultimi 12 mesi','Max':'Dall’inizio'}[S.hrng]}</p>
+ return {top:head(),body:`<div class="colA"><p class="lbl">Totale</p><p class="big"><span data-sv>${eur(bal)}</span><small>${ec(d)}</small></p><p class="sub" data-ss>${{'1S':'Ultima settimana','1M':'Ultimo mese','6M':'Ultimi 6 mesi','1A':'Ultimi 12 mesi','Max':'Dall’inizio'}[S.hrng]}</p>
  ${rng('hrng',['1S','1M','6M','1A','Max'])}${chart(a,'Andamento del portafoglio','h',i=>eur(bal*a[i]/a[a.length-1]),off)}
- <div class="duo"><button data-a="sh" data-v="log">Attività <b>4${S.upd?'<span class="live" style="animation:none;background:var(--or)"></span>':''}</b></button><button data-a="sh" data-v="pac">Piano d’accumulo <b>${ic('plus',16)}</b></button></div>
+ <div class="duo"><button data-a="sh" data-v="log">Attività <b>4${S.upd?'<span class="live" style="animation:none;background:var(--or)"></span>':''}</b></button><button data-a="sh" data-v="pac">Piano d’accumulo <b>${ic('plus',16)}</b></button></div></div><div class="colB">
  ${sh('Strategie',dd(S.per==='1M'?'Ultimo mese':'12 mesi','per'))}${S.act.map(id=>{const e=E(id),r=chg(cut(ser(id,e.t),S.per))*rk(id)/2;return row({a:'open',v:id,t:e.code,s:`${e.mk} · rischio ${rk(id)}`,e:`${ec(5000*r)}`})}).join('')}${S.act.length<p.slots?row({a:'go0',v:'strats',t:'Aggiungi una strategia',s:`${p.slots-S.act.length} di ${p.slots} slot liberi`,e:ic('plus',18)}):''}
- <p class="disc">Saldo letto in sola lettura dal tuo conto MT5. I rendimenti passati non sono indicativi dei risultati futuri. Nel prototipo i numeri sono di esempio.</p>`,fab:1}}
+ <p class="disc">Saldo letto in sola lettura dal tuo conto MT5. I rendimenti passati non sono indicativi dei risultati futuri. Nel prototipo i numeri sono di esempio.</p></div>`,fab:1}}
 
 function stRow(e,k){const A=ser(e.id,e.t),x=chg(cut(A,k))*100,isA=S.act.includes(e.id);return row({a:'open',v:e.id,t:e.code+(isA?'<span class="act"></span>':''),s:`${e.mk} · ${e.tf}`,e:pc(x)})}
 
@@ -470,13 +530,13 @@ function str(){const e=E(S.str),A=ser(e.id,e.t),a=cut(A,S.rng),s=stats(e),fol=S.
  const pos=isA?(()=>{const r=chg(cut(A,'1M'))*rk(e.id)/2;return sh('La tua posizione')+row({t:'Profitto, ultimo mese',e:ec(5000*r)})+row({a:'sh',v:'risk',arg:e.id,t:'Rischio',e:`${rk(e.id)} · ${LVL[rk(e.id)-1]}`,chev:1})})():'';
  const ri=riskIdx(e);
  return {top:`<header class="top">${bk}<span class="code">${e.code}</span><button class="ib" data-a="follow" data-v="${e.id}" aria-label="${fol?'Non seguire':'Segui'}" aria-pressed="${fol}">${ic('bell',22)}${fol?'<span class="bd"></span>':''}</button></header>`,
- body:`<p class="lbl" style="margin-top:2px">${e.mk} · ${e.logic}</p><p class="big"><span data-sv>${sgn(x)}${n2(Math.abs(x),1)} %</span></p><p class="sub" data-ss>${rl} · conto reale</p>
+ body:`<div class="colA"><p class="lbl" style="margin-top:2px">${e.mk} · ${e.logic}</p><p class="big"><span data-sv>${sgn(x)}${n2(Math.abs(x),1)} %</span></p><p class="sub" data-ss>${rl} · conto reale</p>
  ${rng('rng',['1S','1M','6M','1A','Max'])}${chart(a,'Andamento di '+e.code,'s',i=>sgn(a[i]/a[0]-1)+n2(Math.abs(a[i]/a[0]-1)*100,1)+' %',off)}
- <div class="kpi"><div><span>Calo massimo</span><b>${n2(s.dd,1)} %</b></div><div><span>Profit factor</span><b>${n2(s.pf)}</b></div><div><span>Rischio</span><b>${ri}<small> /7</small></b></div></div>
+ <div class="kpi"><div><span>Calo massimo</span><b>${n2(s.dd,1)} %</b></div><div><span>Profit factor</span><b>${n2(s.pf)}</b></div><div><span>Rischio</span><b>${ri}<small> /7</small></b></div></div></div><div class="colB">
  ${pos}
  ${sh('Documenti')}${row({a:'doc',v:'scheda',t:'Scheda prodotto',s:'Come funziona, rischio, costi',chev:1})}${row({a:'doc',v:'attestato',t:'Attestato del conto di verifica',s:'Conto reale PU Prime · dal '+FROM,chev:1})}${row({a:'doc',v:'rendiconto',t:'Rendiconto mensile',s:'Dicembre 2026',chev:1})}${row({a:'doc',v:'rischi',t:'Informativa sui rischi',chev:1})}
  ${sh('Dati')}${row({a:'sh',v:'det',t:'Statistiche complete',s:'Analisi, mesi, operazioni',chev:1})}
- <p class="disc">Risultati del conto reale di verifica, al netto di spread e swap. I rendimenti passati non sono indicativi dei risultati futuri.</p>`,
+ <p class="disc">Risultati del conto reale di verifica, al netto di spread e swap. I rendimenti passati non sono indicativi dei risultati futuri.</p></div>`,
  fabRaw:`<div class="fab"><button class="pill dk c" data-a="follow" data-v="${e.id}">${fol?ic('ok',18)+'&nbsp;Seguita':'Segui'}</button>${act}</div>`}}
 
 /* ===== documenti per prodotto ===== */
@@ -588,8 +648,8 @@ function draw(){
  ph.classList.toggle('lt',S.theme==='light');
  const sc=app.querySelector('.scr'),y=sc?sc.scrollTop:0;
  const f={welcome,reg,home,strats,search,str,plan,sum,conn,boot,prof}[S.scr]();
- let h='';
- if(f.raw)h=f.raw;else{h=(f.top||'')+`<main class="scr" style="${f.dock?'padding-bottom:140px':''}">${f.body}</main>`;
+ let h='';app.dataset.scr=S.scr;
+ if(f.raw)h=f.raw;else{h=(f.top||'')+`<main class="scr s-${S.scr}${f.body.includes('class="colA"')?' two':''}" style="${f.dock?'padding-bottom:140px':''}">${f.body}</main>`;
   if(f.dock)h+=`<div class="fab col" style="flex-direction:column;gap:0">${f.dock}</div>`;else if(f.fabRaw)h+=f.fabRaw;else if(f.fab)h+=fab()}
  if(S.sh)h+=sheet();
  if(S.doc)h+=S.doc.startsWith('L:')?legalView(S.doc.slice(2)):(S.scr==='str'?docView(S.doc):'');
