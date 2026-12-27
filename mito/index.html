@@ -69,12 +69,14 @@ body{-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;us
 
 <style>
 #app{height:100%;display:flex;flex-direction:column;position:relative}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 20px 6px;flex:none;min-height:58px;position:relative;z-index:2}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(34px + env(safe-area-inset-top)) 20px 8px;background:var(--bg);flex:none;min-height:58px;position:relative;z-index:2}
 .brandbar{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 20px 0;position:relative;z-index:2;flex:none}
 .tt{display:flex;gap:16px;align-items:baseline;overflow:hidden}
-.tt button{font-family:var(--fd);font-size:22px;font-weight:700;letter-spacing:-.015em;color:#7d7d83;position:relative;padding-bottom:8px;white-space:nowrap;line-height:1.1}
+.tt button{font-family:var(--fd);font-size:22px;font-weight:700;letter-spacing:-.015em;color:#76767c;position:relative;white-space:nowrap;line-height:1.1}
 .tt button.on{color:var(--tx)}
-.tt button.on::after{content:"";position:absolute;left:0;bottom:0;width:16px;height:7px;border:2px solid var(--or);border-bottom:0;border-radius:8px 8px 0 0}
+.idot{position:relative;display:inline-block}
+.idot::after{content:"";position:absolute;left:50%;top:.13em;width:.2em;height:.2em;margin-left:-.1em;border-radius:50%;background:currentColor;transition:background .3s}
+.tt button.on .idot::after{background:var(--or)}
 .av{box-shadow:inset 0 0 0 1px rgba(242,166,93,.35)}
 .av{width:36px;height:36px;border-radius:50%;background:var(--c2);display:grid;place-items:center;font-weight:600;font-size:14px;border:1px solid var(--ln);flex:none;color:var(--tx)}
 .ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;color:var(--tx)}
@@ -368,7 +370,7 @@ function bindCharts(){app.querySelectorAll('.chart[data-k]').forEach(el=>{const 
  el.addEventListener('pointerdown',mv);el.addEventListener('pointermove',mv);el.addEventListener('pointerleave',lv);el.addEventListener('pointerup',lv);el.addEventListener('pointercancel',lv)})}
 
 /* ===== intestazione con titoli-scheda ===== */
-const head=()=>`<header class="top"><div class="tt" role="tablist" style="align-items:center"><button role="tab" class="${S.scr==='home'?'on':''}" data-a="go0" data-v="home">Portafoglio</button><button role="tab" class="${S.scr==='strats'?'on':''}" data-a="go0" data-v="strats">Strategie</button></div><button class="av" data-a="go" data-v="prof" aria-label="Profilo">${esc((S.name||'M').trim().charAt(0).toUpperCase())}</button></header>`;
+const head=()=>`<header class="top"><div class="tt" role="tablist" style="align-items:center"><button role="tab" class="${S.scr==='home'?'on':''}" data-a="go0" data-v="home">Portafogl<span class="idot">ı</span>o</button><button role="tab" class="${S.scr==='strats'?'on':''}" data-a="go0" data-v="strats">Strateg<span class="idot">ı</span>e</button></div><button class="av" data-a="go" data-v="prof" aria-label="Profilo">${esc((S.name||'M').trim().charAt(0).toUpperCase())}</button></header>`;
 const fab=()=>`<div class="fab"><button class="pill" data-a="go" data-v="search">Cerca ${ic('search',22)}</button>${S.paid?`<button class="pill" data-a="sh" data-v="mach">Macchina ${ic('machine',22)}</button>`:`<button class="pill or" data-a="go" data-v="plan">Sblocca ${ic('lock',22)}</button>`}</div>`;
 
 /* ===== schermate ===== */
