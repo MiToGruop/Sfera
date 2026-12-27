@@ -72,8 +72,10 @@ body{-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;us
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 20px 6px;flex:none;min-height:58px;position:relative;z-index:2}
 .brandbar{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 20px 0;position:relative;z-index:2;flex:none}
 .tt{display:flex;gap:16px;align-items:baseline;overflow:hidden}
-.tt button{font-family:var(--fd);font-size:22px;font-weight:800;letter-spacing:-.015em;color:var(--mu);white-space:nowrap;line-height:1.1}
+.tt button{font-family:var(--fd);font-size:22px;font-weight:700;letter-spacing:-.015em;color:#7d7d83;position:relative;padding-bottom:8px;white-space:nowrap;line-height:1.1}
 .tt button.on{color:var(--tx)}
+.tt button.on::after{content:"";position:absolute;left:0;bottom:0;width:16px;height:7px;border:2px solid var(--or);border-bottom:0;border-radius:8px 8px 0 0}
+.av{box-shadow:inset 0 0 0 1px rgba(242,166,93,.35)}
 .av{width:36px;height:36px;border-radius:50%;background:var(--c2);display:grid;place-items:center;font-weight:600;font-size:14px;border:1px solid var(--ln);flex:none;color:var(--tx)}
 .ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;color:var(--tx)}
 .ib.f{background:var(--c1)}
@@ -90,7 +92,7 @@ body{-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;us
 .rng button{padding:7px 12px;border-radius:10px;font-size:14px;font-weight:700;color:var(--mu)}
 .rng button.on{background:var(--c1);color:var(--tx)}
 .chart{position:relative;height:200px;margin:6px -20px 0;touch-action:pan-y}
-.chart svg{width:100%;height:100%;display:block}
+.chart>svg{width:100%;height:100%;display:block;position:relative}
 .chart .dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--or)}
 .chart .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--or);opacity:.6;animation:pl 2s ease infinite}
 .chart .vl{position:absolute;top:0;bottom:0;width:1px;background:var(--mu);opacity:0;pointer-events:none}
@@ -220,6 +222,20 @@ body{-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;us
 .paper .seal{display:flex;align-items:center;gap:12px;margin:18px 0 10px;padding:14px;border:1.5px solid #111;border-radius:12px}.paper .seal .logo svg{height:34px;fill:#E08A35}.paper .seal b{display:block;font-family:var(--fd);font-size:14px}.paper .seal span{color:#666;font-size:12px}
 .paper .up{color:#16A34A}.paper .dn{color:#DC2626}
 .paper .foot{color:#999;font-size:11px;margin-top:26px;border-top:1px solid #eee;padding-top:10px}
+.wmk{position:absolute;right:-34px;bottom:-46px;pointer-events:none}.wmk svg{height:210px;width:auto;fill:var(--or);opacity:.07;display:block}
+.promo>*:not(.wmk){position:relative}
+.cwm{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);pointer-events:none}.cwm svg{height:96px;width:auto;fill:var(--or);opacity:.06;display:block}
+.gl{font-size:13px;font-weight:600;color:var(--mu);margin:26px 4px 8px;letter-spacing:.01em}
+.grp{background:var(--c1);border-radius:18px;padding:0 16px}
+.grp .row{border-bottom:1px solid var(--ln);min-height:58px}.grp .row:last-child{border-bottom:0}
+.grp .row .t{font-size:15px;font-weight:600}
+.me{display:flex;align-items:center;gap:14px;margin:6px 0 4px}.me .av{display:flex;align-items:center;justify-content:center;flex:none}.av.big{width:58px;height:58px;font-size:22px;font-family:var(--fd)}
+.me .nm{margin:0;font-family:var(--fd);font-size:21px;font-weight:600}.me .ml{margin:2px 0 0;color:var(--mu);font-size:14px}
+.dl{color:var(--mu);display:grid}
+.limf{display:flex;align-items:center;gap:4px;background:var(--c2);border-radius:12px;padding:0 12px;height:40px}.limf input{width:34px;border:0;background:none;color:var(--tx);font:600 16px var(--fd);text-align:right;outline:none}.limf span{color:var(--mu);font-weight:600}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.duo button{display:flex;align-items:center;justify-content:space-between;gap:8px;height:46px;padding:0 14px;border-radius:14px;background:var(--c1);font-size:13.5px;font-weight:600;color:var(--mu)}
+.duo button b{color:var(--tx);font-weight:700;display:flex;align-items:center;gap:6px}
 .empty{text-align:center;padding:30px 10px;color:var(--mu);font-weight:600}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @keyframes fd{from{opacity:0}}
@@ -281,9 +297,9 @@ function stats(e){if(STC[e.id])return STC[e.id];const A=ser(e.id,e.t),a1=cut(A,'
  return STC[e.id]={t,n,wr:W/n,pf:L?W*e.R/L:0,aw:e.R*u,al:u,at:t/n,ls,sh:sd?mu/sd*Math.sqrt(252):0,dd:mdd(a1)*100,mret,best:Math.max(...last12)*100,worst:Math.min(...last12)*100,ytd:chg(A.slice(y0-1))*100,tr}}
 
 /* ===== stato ===== */
-const fresh=()=>({scr:'welcome',back:[],user:0,paid:0,name:'',mail:'',r:0,act:[],pend:[],risk:{},fol:[],bill:'y',plan:null,own:0,alt:0,c1:0,c2:0,mkt:0,c3:0,now:0,flt:'all',sort:'r',per:'1M',str:null,rng:'1A',hrng:'1A',theme:'dark',doc:null,notif:1,lim:20,upd:1,pause:0,sh:null,arg:null,boot:0,q:'',toast:null});
+const fresh=()=>({scr:'welcome',back:[],user:0,paid:0,name:'',mail:'',r:0,act:[],pend:[],risk:{},fol:[],bill:'y',plan:null,own:0,alt:0,c1:0,c2:0,mkt:0,c3:0,now:0,flt:'all',sort:'r',per:'1M',str:null,rng:'1A',hrng:'1A',theme:'dark',doc:null,notif:1,lim:null,limOn:0,upd:1,pause:0,sh:null,arg:null,boot:0,q:'',toast:null});
 let saved={};try{saved=JSON.parse(localStorage.getItem('mito-app-v4')||'{}')}catch(e){}
-let S=Object.assign(fresh(),saved,window.claude?.hot?.data||{});S.sh=null;S.toast=null;S.doc=null;if(S.scr==='boot')S.scr=S.paid?'home':'home';
+let S=Object.assign(fresh(),saved,window.claude?.hot?.data||{});S.sh=null;S.toast=null;S.doc=null;if(!S.limOn)S.lim=null;if(S.scr==='boot')S.scr=S.paid?'home':'home';
 window.claude?.hot?.snapshot?.(()=>S);
 
 const E=id=>EAS.find(e=>e.id===id);
@@ -309,6 +325,7 @@ const I={
  bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
  search:'<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+ dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
  plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
  machine:'<rect x="4" y="4" width="16" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="4" y="13" width="16" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8" cy="7.5" r="1.2" fill="currentColor"/><circle cx="8" cy="16.5" r="1.2" fill="currentColor"/>'};
 const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -342,7 +359,7 @@ function cr(P){let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;for(let i=0;
 function chart(a,lab,key,val,off){const H=200,W=390,R=14,sm=smooth(a,Math.min(72,a.length)),vs=sm.map(q=>q[1]),mn=Math.min(...vs),mx=Math.max(...vs),pad=.14,y=v=>((1-pad)-((v-mn)/(mx-mn||1))*(1-2*pad))*H,x=i=>i/(a.length-1)*(W-R);
  const P=sm.map(q=>[x(q[0]),y(q[1])]),d=cr(P),by=y(a[0]).toFixed(1),L=P[P.length-1],up=a[a.length-1]>=a[0];
  const pts=a.map((v,i)=>[x(i),Math.max(0,Math.min(H,y(v)))]);CH[key]={a,pts,P,val,off,W,H};
- return `<div class="chart" data-k="${key}" role="img" aria-label="${lab}. Trascina per vedere i valori."><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="g${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--tx)" stop-opacity=".14"/><stop offset="1" stop-color="var(--tx)" stop-opacity="0"/></linearGradient></defs><path d="${d}L${L[0].toFixed(1)} ${H}L0 ${H}Z" fill="url(#g${key})"/><line x1="0" y1="${by}" x2="${W}" y2="${by}" stroke="var(--mu)" stroke-width="2" stroke-dasharray="0.1 8" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".6"/><path d="${d}" fill="none" style="stroke:var(--tx)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span class="vl"></span><span class="dot" style="left:${L[0]/W*100}%;top:${L[1]/H*100}%"></span></div>`}
+ return `<div class="chart" data-k="${key}" role="img" aria-label="${lab}. Trascina per vedere i valori."><span class="cwm" aria-hidden="true"><svg viewBox="0 0 91.07 100"><path fill-rule="evenodd" d="${LOGO_D}"/></svg></span><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="g${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65D" stop-opacity=".13"/><stop offset=".6" stop-color="#F2A65D" stop-opacity=".03"/><stop offset="1" stop-color="#F2A65D" stop-opacity="0"/></linearGradient></defs><path d="${d}L${L[0].toFixed(1)} ${H}L0 ${H}Z" fill="url(#g${key})"/><line x1="0" y1="${by}" x2="${W}" y2="${by}" stroke="var(--mu)" stroke-width="2" stroke-dasharray="0.1 8" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".6"/><path d="${d}" fill="none" style="stroke:var(--tx)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span class="vl"></span><span class="dot" style="left:${L[0]/W*100}%;top:${L[1]/H*100}%"></span></div>`}
 function bindCharts(){app.querySelectorAll('.chart[data-k]').forEach(el=>{const c=CH[el.dataset.k],v=app.querySelector('[data-sv]'),s=app.querySelector('[data-ss]'),v0=v?v.innerHTML:'',s0=s?s.innerHTML:'',dot=el.querySelector('.dot'),ln=el.querySelector('.vl'),L=c.P[c.P.length-1];
  const yAt=xx=>{const P=c.P;for(let i=1;i<P.length;i++)if(P[i][0]>=xx){const t=(xx-P[i-1][0])/((P[i][0]-P[i-1][0])||1);return P[i-1][1]+(P[i][1]-P[i-1][1])*t}return P[P.length-1][1]};
  const put=(xx,yy,on)=>{dot.style.left=xx/c.W*100+'%';dot.style.top=yy/c.H*100+'%';ln.style.left=xx/c.W*100+'%';ln.style.opacity=on?1:0;el.classList.toggle('sc',on)};
@@ -351,7 +368,7 @@ function bindCharts(){app.querySelectorAll('.chart[data-k]').forEach(el=>{const 
  el.addEventListener('pointerdown',mv);el.addEventListener('pointermove',mv);el.addEventListener('pointerleave',lv);el.addEventListener('pointerup',lv);el.addEventListener('pointercancel',lv)})}
 
 /* ===== intestazione con titoli-scheda ===== */
-const head=()=>`<header class="top"><div class="tt" role="tablist" style="align-items:center"><button data-a="go0" data-v="home" aria-label="MI.TO, portafoglio" style="display:grid">${wm(0)}</button><button role="tab" class="${S.scr==='home'?'on':''}" data-a="go0" data-v="home">Portafoglio</button><button role="tab" class="${S.scr==='strats'?'on':''}" data-a="go0" data-v="strats">Strategie</button></div><button class="av" data-a="go" data-v="prof" aria-label="Profilo">${esc((S.name||'M').trim().charAt(0).toUpperCase())}</button></header>`;
+const head=()=>`<header class="top"><div class="tt" role="tablist" style="align-items:center"><button role="tab" class="${S.scr==='home'?'on':''}" data-a="go0" data-v="home">Portafoglio</button><button role="tab" class="${S.scr==='strats'?'on':''}" data-a="go0" data-v="strats">Strategie</button></div><button class="av" data-a="go" data-v="prof" aria-label="Profilo">${esc((S.name||'M').trim().charAt(0).toUpperCase())}</button></header>`;
 const fab=()=>`<div class="fab"><button class="pill" data-a="go" data-v="search">Cerca ${ic('search',22)}</button>${S.paid?`<button class="pill" data-a="sh" data-v="mach">Macchina ${ic('machine',22)}</button>`:`<button class="pill or" data-a="go" data-v="plan">Sblocca ${ic('lock',22)}</button>`}</div>`;
 
 /* ===== schermate ===== */
@@ -369,13 +386,13 @@ function reg(){const st=[
 function home(){
  if(!S.paid){const top3=EAS.slice().sort((a,b)=>stats(b).t-stats(a).t).slice(0,3);
   return {top:head(),body:`<p class="lbl">Totale</p><p class="big">0,00 €</p><p class="sub">Nessuna strategia attiva</p>
-  <div class="promo"><h4>Accendi la tua macchina</h4><p>Le strategie MI.TO sul tuo conto MT5. Da ${eur(from())} al mese.</p><button class="pill c" style="height:46px;margin-top:6px" data-a="go" data-v="plan">Scegli il piano</button></div>
+  <div class="promo"><span class="wmk" aria-hidden="true"><svg viewBox="0 0 91.07 100"><path fill-rule="evenodd" d="${LOGO_D}"/></svg></span><h4>Accendi la tua macchina</h4><p>Le strategie MI.TO sul tuo conto MT5. Da ${eur(from())} al mese.</p><button class="pill c" style="height:46px;margin-top:6px" data-a="go" data-v="plan">Scegli il piano</button></div>
   ${sh('In evidenza',`<button class="dd" data-a="go0" data-v="strats">Tutte ${ic('chev',16)}</button>`)}${top3.map(e=>stRow(e,'1A')).join('')}
   <p class="disc">Risultati di conti reali di verifica, costi inclusi. I rendimenti passati non sono indicativi dei risultati futuri. Nel prototipo i numeri sono di esempio.</p>`,fab:1}}
  const A=ser('pf',.112),a=cut(A,S.hrng),bal=12480.22,d=bal*(1-a[0]/a[a.length-1]),p=P(),off=A.length-a.length;
  return {top:head(),body:`<p class="lbl">Totale</p><p class="big"><span data-sv>${eur(bal)}</span><small>${ec(d)}</small></p><p class="sub" data-ss>${{'1S':'Ultima settimana','1M':'Ultimo mese','6M':'Ultimi 6 mesi','1A':'Ultimi 12 mesi','Max':'Dall’inizio'}[S.hrng]}</p>
  ${rng('hrng',['1S','1M','6M','1A','Max'])}${chart(a,'Andamento del portafoglio','h',i=>eur(bal*a[i]/a[a.length-1]),off)}
- <div class="hs"><button class="hc" data-a="sh" data-v="mach"><span>Macchina</span><b><span class="live${S.pause?' paused':''}"></span>${S.pause?'In pausa':'Attiva'}</b></button><button class="hc" data-a="sh" data-v="pac"><span>Piano d’accumulo</span><b>${ic('plus',18)}</b></button><button class="hc" data-a="sh" data-v="log"><span>Attività</span><b>4${S.upd?' <span class="live" style="animation:none;background:var(--or)"></span>':''}</b></button></div>
+ <div class="duo"><button data-a="sh" data-v="log">Attività <b>4${S.upd?'<span class="live" style="animation:none;background:var(--or)"></span>':''}</b></button><button data-a="sh" data-v="pac">Piano d’accumulo <b>${ic('plus',16)}</b></button></div>
  ${sh('Strategie',dd(S.per==='1M'?'Ultimo mese':'12 mesi','per'))}${S.act.map(id=>{const e=E(id),r=chg(cut(ser(id,e.t),S.per))*rk(id)/2;return row({a:'open',v:id,t:e.code,s:`${e.mk} · rischio ${rk(id)}`,e:`${ec(5000*r)}`})}).join('')}${S.act.length<p.slots?row({a:'go0',v:'strats',t:'Aggiungi una strategia',s:`${p.slots-S.act.length} di ${p.slots} slot liberi`,e:ic('plus',18)}):''}
  <p class="disc">Saldo letto in sola lettura dal tuo conto MT5. I rendimenti passati non sono indicativi dei risultati futuri. Nel prototipo i numeri sono di esempio.</p>`,fab:1}}
 
@@ -420,7 +437,7 @@ function docView(k){const e=E(S.str),s=stats(e),ri=riskIdx(e),id='MT-'+(hs(e.cod
  if(k==='attestato')b=hd('Attestato del conto di verifica','Attestazione MI.TO')+`<p>MI.TO attesta che i risultati mostrati in app per ${e.code} provengono dal seguente conto reale, letto in sola lettura e aggiornato ogni giorno.</p>${tb([['Broker','PU Prime'],['Tipo di conto','Standard, commissione zero'],['Numero di conto','•••• '+(hs(e.code)%9000+1000)],['Server','PUPrime-Live'],['Attivo dal',FROM],['Capitale iniziale','10.000 €'],['Operazioni chiuse',String(s.n)],['Rendimento 12 mesi',sgn(s.t)+n2(Math.abs(s.t),1)+' %'],['Calo massimo 12 mesi',n2(s.dd,1)+' %'],['Costi inclusi','spread e swap reali']])}<div class="seal"><span class="logo"><svg viewBox="0 0 91.07 100" aria-hidden="true"><path fill-rule="evenodd" d="${LOGO_D}"/></svg></span><div><b>Verificato da MI.TO</b><span>Codice di controllo ${id}-${(hs(id)%9000+1000)}</span></div></div><p class="dn2">Attestazione interna di MI.TO, non revisione di una società terza.</p>`;
  if(k==='rendiconto'){const v=s.mret['2026-11']||0;b=hd('Rendiconto mensile','Dicembre 2026')+`${tb([['Rendimento del mese',sgn(v)+n2(Math.abs(v*100),2)+' %'],['Rendimento da inizio anno',sgn(s.ytd)+n2(Math.abs(s.ytd),1)+' %'],['Operazioni del mese',String(e.ops)],['Operazioni vincenti',n2(s.wr*100,0)+' %'],['Calo massimo del mese',n2(s.dd/3,1)+' %']])}<h3>Ultime operazioni</h3>${tb(s.tr.slice(0,5).map(t=>[`${fD(t.d)} · ${t.buy?'Acquisto':'Vendita'}`,`<span class="${t.res>=0?'up':'dn'}">${sgn(t.res)}${n2(Math.abs(t.res),2)} %</span>`]))}`}
  if(k==='rischi')b=hd('Informativa sui rischi','Leggi prima di attivare')+`<p>Il trading su CFD con leva comporta un rischio elevato di perdere rapidamente denaro. Puoi perdere tutto il capitale del conto.</p><p>Ogni strategia può attraversare periodi di perdita lunghi. ${e.code} ha avuto fino a ${s.ls} operazioni in perdita consecutive negli ultimi 12 mesi.</p><p>I risultati passati, anche di conti reali, non sono indicativi dei risultati futuri.</p><p>Usa solo capitale che puoi permetterti di perdere. Il limite di perdita del profilo ferma tutte le strategie oltre la soglia che scegli.</p>`;
- return `<div class="doc" role="dialog" aria-modal="true" aria-label="Documento"><header class="top" style="background:var(--dbg)"><button class="ib" data-a="docClose" aria-label="Chiudi">${ic('x',22)}</button><span class="code" style="color:#111">PDF</span><span style="width:40px"></span></header><div class="paper">${b}<p class="foot">MI.TO · ${e.code} · documento n. ${id} · generato in app. Nel prototipo i dati sono di esempio.</p></div></div>`}
+ return docShell(b,{scheda:'Scheda prodotto '+e.code,attestato:'Attestato del conto '+e.code,rendiconto:'Rendiconto '+e.code+' dicembre 2026',rischi:'Informativa sui rischi '+e.code}[k],id)}
 
 function months(e){const s=stats(e);return [2026,2025].map(y=>{let tt=1,any=0;const cells=MES.map((m,i)=>{const v=s.mret[y+'-'+i];if(v==null)return `<div class="mo"><span>${m}</span><b class="mu">—</b></div>`;any=1;tt*=1+v;return `<div class="mo"><span>${m}</span><b class="${v>=0?'up':'dn'}">${sgn(v)}${n2(Math.abs(v*100),1)}</b></div>`}).join('');return any?`<div class="yh"><span>${y}</span><span class="${tt>=1?'up':'dn'}">${sgn(tt-1)}${n2(Math.abs((tt-1)*100),1)} %</span></div><div class="mg">${cells}</div>`:''}).join('')}
 
@@ -451,13 +468,43 @@ function boot(){const codes=S.act.map(id=>E(id).code).join(', ');const st=[S.own
  return {raw:`<div class="boot">${wm(0)}<div><p class="q" style="margin:0 0 8px">${done?'Tutto pronto.':'Accendo la macchina'}</p><p class="qs" style="margin:0">${done?(S.act.length?'Le strategie sono in funzione.':'Scegli le strategie da attivare.'):'Meno di un minuto.'}</p></div><div class="steps">${st.map((t,i)=>`<div class="${i<S.boot?'d':i===S.boot?'a':''}"><span class="k">${i<S.boot?ic('ok',16):i===S.boot?'<span class="live"></span>':''}</span>${t}</div>`).join('')}</div><button class="pill c" data-a="home" ${done?'':'disabled'} style="flex:none;margin-top:10px">Vai al portafoglio</button></div>`}}
 
 function prof(){const p=P();
- return {top:`<header class="top">${bk}<span></span><span style="width:44px"></span></header>`,
- body:`<div style="display:flex;align-items:center;gap:16px;margin:4px 0 8px"><span class="av" style="width:64px;height:64px;font-size:26px">${esc((S.name||'M').charAt(0).toUpperCase())}</span><div><p style="margin:0;font-size:24px;font-weight:800">${esc(S.name||'Il tuo profilo')}</p><p class="mu" style="margin:2px 0 0;font-weight:600">${esc(S.mail||'')}</p></div></div>
- ${sh('Abbonamento')}${S.paid?row({a:'go',v:'plan',t:'Piano '+p.name,s:`${p.slots} strategie · ${p.acc} ${p.acc>1?'conti':'conto'}`,e:'Cambia',chev:1})+row({a:'sh',v:'mach',t:'Macchina',s:S.own?'La tua VPS':`${V(p).n} · ${p.hw}`,chev:1})+row({t:'Rinnovo',s:S.bill==='y'?'Annuale, automatico':'Mensile, automatico',e:eur(S.bill==='y'?tot(p)*12:tot(p))}):row({a:'go',v:'plan',t:'Nessun piano',s:'Da '+eur(from())+' al mese',e:'Sblocca',chev:1})}
- ${S.paid?sh('Protezione')+`<div class="row"><span class="m"><span class="t">Limite di perdita</span><span class="s">Ferma tutto oltre questa perdita</span></span><span class="e" style="flex-direction:row;align-items:center;gap:6px"><button class="ib f" style="width:38px;height:38px" data-a="lim" data-v="-5" aria-label="Meno">\u2212</button><span style="width:46px;text-align:center">${S.lim}%</span><button class="ib f" style="width:38px;height:38px" data-a="lim" data-v="5" aria-label="Più">+</button></span></div>`:''}
- ${sh('Preferenze')}<div class="row"><span class="m"><span class="t">Notifiche</span><span class="s">Operazioni e avvisi</span></span>${sw('notif','Notifiche')}</div><div class="row"><span class="m"><span class="t">Aspetto</span></span><div class="seg" style="width:170px"><button class="${S.theme==='dark'?'on':''}" data-a="set" data-v="theme|dark">Scuro</button><button class="${S.theme==='light'?'on':''}" data-a="set" data-v="theme|light">Chiaro</button></div></div>
- ${sh('Altro')}${row({a:'sh',v:'docs',t:'Documenti',chev:1})}${row({a:'sh',v:'log',t:'Attività',chev:1})}${row({a:'sh',v:'help',t:'Assistenza',chev:1})}${S.paid?row({a:'sh',v:'cancel',t:'Disdici l’abbonamento',chev:1}):''}
- <button class="pill dk c" style="margin-top:28px;width:100%;flex:none" data-a="reset">Esci</button>`}}
+ const g=(t,rows)=>`<p class="gl">${t}</p><div class="grp">${rows.join('')}</div>`;
+ const lim=S.limOn?`<div class="row"><span class="m"><span class="t">Soglia</span><span class="s">${S.lim?'Ferma tutto oltre il −'+S.lim+'% del conto':'Scrivi la soglia che vuoi'}</span></span><label class="limf"><input id="f-lim" inputmode="numeric" maxlength="2" placeholder="—" value="${S.lim||''}" aria-label="Soglia di perdita in percentuale"><span>%</span></label></div>`:'';
+ return {top:`<header class="top">${bk}<span class="code">Profilo</span><span style="width:40px"></span></header>`,
+ body:`<div class="me"><span class="av big">${esc((S.name||'M').charAt(0).toUpperCase())}</span><div><p class="nm">${esc(S.name||'Il tuo profilo')}</p><p class="ml">${esc(S.mail||'')}</p></div></div>
+ ${g('Abbonamento',S.paid?[row({a:'go',v:'plan',t:'Piano '+p.name,s:`${p.slots} strategie · ${p.acc} ${p.acc>1?'conti':'conto'}`,e:'<span class="mu">Cambia</span>',chev:1}),row({a:'sh',v:'mach',t:'Macchina',s:S.own?'La tua VPS':`${V(p).n} · ${p.hw}`,chev:1}),row({t:'Rinnovo',s:S.bill==='y'?'Annuale, automatico':'Mensile, automatico',e:eur(S.bill==='y'?tot(p)*12:tot(p))})]:[row({a:'go',v:'plan',t:'Nessun piano',s:'Da '+eur(from())+' al mese',e:'<span class="mu">Sblocca</span>',chev:1})])}
+ ${S.paid?g('Protezione',[`<div class="row"><span class="m"><span class="t">Limite di perdita</span><span class="s">${S.limOn?'Attivo':'Disattivato. Lo decidi tu.'}</span></span>${sw('limOn','Limite di perdita')}</div>`,lim]):''}
+ ${g('Preferenze',[`<div class="row"><span class="m"><span class="t">Notifiche</span><span class="s">Operazioni e avvisi</span></span>${sw('notif','Notifiche')}</div>`,`<div class="row"><span class="m"><span class="t">Aspetto</span></span><div class="seg" style="width:160px"><button class="${S.theme==='dark'?'on':''}" data-a="set" data-v="theme|dark">Scuro</button><button class="${S.theme==='light'?'on':''}" data-a="set" data-v="theme|light">Chiaro</button></div></div>`])}
+ ${g('Documenti legali',['terms','privacy','vps','now'].map(d=>row({a:'doc',v:'L:'+d,t:DOCS[d][0],e:`<span class="dl">${ic('dl',18)}</span>`})))}
+ ${g('Altro',[row({a:'sh',v:'log',t:'Attività',chev:1}),row({a:'sh',v:'help',t:'Assistenza',chev:1})].concat(S.paid?[row({a:'sh',v:'cancel',t:'Disdici l’abbonamento',chev:1})]:[]))}
+ <button class="pill dk c" style="margin:28px 0 20px;width:100%;flex:none" data-a="reset">Esci</button>`}}
+
+/* ===== documenti legali e download PDF ===== */
+function legalView(k){const d=DOCS[k],id='ML-'+(hs(k)%900000+100000);
+ const b=`<div class="dh"><span class="logo"><svg viewBox="0 0 91.07 100" aria-hidden="true"><path fill-rule="evenodd" d="${LOGO_D}"/></svg></span><div><p class="dk1">MI.TO</p><p class="dk2">Documento legale</p></div></div><h2>${d[0]}</h2><p class="dm">Documento n. ${id} · versione del 27 dic 2026</p>${d[1].map((x,i)=>`<h3>${i+1}.</h3><p>${x}</p>`).join('')}<p class="dn2">Bozza del prototipo: il testo definitivo va scritto e approvato prima del lancio.</p>`;
+ return docShell(b,d[0],id)}
+function docShell(b,title,id){return `<div class="doc" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header class="top" style="background:var(--dbg)"><button class="ib" data-a="docClose" aria-label="Chiudi">${ic('x',22)}</button><span class="code" style="color:#111">Documento</span><button class="ib" data-a="pdf" data-v="${esc(title)}" aria-label="Scarica PDF">${ic('dl',22)}</button></header><div class="paper">${b}<p class="foot">MI.TO · documento n. ${id} · generato in app. Nel prototipo i dati sono di esempio.</p></div></div>`}
+let jspdfP=null;
+function loadPDF(){if(window.jspdf)return Promise.resolve();if(!jspdfP)jspdfP=new Promise((ok,ko)=>{const s=D.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=()=>{jspdfP=null;ko()};D.head.appendChild(s)});return jspdfP}
+const clean=t=>String(t).replace(/\u2212/g,'-').replace(/[←→]/g,'-').replace(/\u2009|\u00a0/g,' ').replace(/[^\x20-\x7E\u00A0-\u00FF€’‘“”–—•…]/g,'').trim();
+async function downloadPaper(title){const el=app.querySelector('.paper');if(!el)return;try{await loadPDF()}catch(e){toast('Download non disponibile ora');return}
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'a4'}),W=595,M=48;let y=56;
+ const need=h=>{if(y+h>800){doc.addPage();y=56}};
+ const txt=(t,sz,st,col,gap)=>{doc.setFont('helvetica',st||'normal');doc.setFontSize(sz);doc.setTextColor(...(col||[17,17,17]));const L=doc.splitTextToSize(clean(t),W-2*M);L.forEach(l=>{need(sz*1.4);doc.text(l,M,y);y+=sz*1.4});y+=gap||0};
+ doc.setFillColor(224,138,53);doc.circle(M+5,y-4,5,'F');doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(17,17,17);doc.text('MI.TO',M+16,y);y+=10;doc.setDrawColor(17,17,17);doc.setLineWidth(1.2);doc.line(M,y,W-M,y);y+=24;
+ for(const n of el.children){
+  if(n.classList.contains('dh'))continue;
+  if(n.tagName==='H2')txt(n.textContent,18,'bold',null,2);
+  else if(n.classList.contains('dm'))txt(n.textContent,9,'normal',[120,120,120],8);
+  else if(n.tagName==='H3'){y+=6;txt(n.textContent,11.5,'bold',null,2)}
+  else if(n.tagName==='TABLE'){for(const tr of n.rows){const a=clean(tr.cells[0].textContent),b=clean(tr.cells[1]?.textContent||'');doc.setFontSize(10);const la=doc.splitTextToSize(a,(W-2*M)*.55),lb=doc.splitTextToSize(b,(W-2*M)*.42),h=Math.max(la.length,lb.length)*14+8;need(h);doc.setFont('helvetica','normal');doc.setTextColor(60,60,60);doc.text(la,M,y);doc.setFont('helvetica','bold');doc.setTextColor(17,17,17);doc.text(lb,W-M,y,{align:'right'});y+=h-6;doc.setDrawColor(230,230,230);doc.setLineWidth(.5);doc.line(M,y-6,W-M,y-6);y+=4}y+=6}
+  else if(n.classList.contains('scale')){const on=n.querySelector('.on');txt('Indice di rischio MI.TO: '+(on?on.textContent:'-')+' su 7',10.5,'bold',null,2)}
+  else if(n.classList.contains('seal'))txt([...n.querySelectorAll('b,span:not(.logo)')].map(x=>x.textContent).join(' · '),10.5,'bold',null,6);
+  else if(n.classList.contains('foot')){y+=10;txt(n.textContent,8.5,'normal',[140,140,140])}
+  else if(n.tagName==='P')txt(n.textContent,10.5,'normal',n.classList.contains('dn2')?[130,130,130]:null,6);
+ }
+ const f=clean(title).replace(/[^A-Za-z0-9 -]/g,'').trim().replace(/\s+/g,'-')||'documento';
+ try{doc.save('MITO-'+f+'.pdf');toast('PDF scaricato')}catch(e){toast('Download non disponibile qui')}}
 
 /* ===== pannelli ===== */
 function sheet(){const k=S.sh,a=S.arg;let t='',b='',x='<button class="pill dk c" data-a="close">Chiudi</button>';
@@ -476,7 +523,7 @@ function sheet(){const k=S.sh,a=S.arg;let t='',b='',x='<button class="pill dk c"
  if(k==='fols'){t='Seguite';b=S.fol.length?S.fol.map(id=>stRow(E(id),'1A')).join(''):'<p>Tocca la campanella in una strategia per seguirla e ricevere le notifiche.</p>'}
  if(k==='pac'){t='Piano d’accumulo';b='<p>Un promemoria mensile per versare sul tuo conto broker. MI.TO non incassa e non sposta il tuo capitale.</p>';x='<button class="pill c" data-a="close">Imposta promemoria</button>'}
  if(k==='upd'){t='Aggiornamento 1.3';b=ul(['MT-AU-002: filtro sullo spread più preciso alla riapertura del lunedì.','Nessun cambio di logica.','Si installa solo se lo accetti.']);x=`<button class="pill c" data-a="updOk">Installa</button><button class="pill dk c" data-a="close">Più tardi</button>`}
- if(k==='docs'){t='Documenti';b=['terms','privacy','vps','now'].map(d=>row({a:'sh',v:d,t:DOCS[d][0],chev:1})).join('')}
+ if(k==='docs'){t='Documenti';b=['terms','privacy','vps','now'].map(d=>row({a:'doc',v:'L:'+d,t:DOCS[d][0],chev:1})).join('')}
  if(k==='log'){t='Attività';b=[['Oggi 09:14','Rischio MT-AU-002 portato a 2'],['Oggi 09:12','Strategie avviate'],['Oggi 09:11','Conto collegato'],['Oggi 09:10','Macchina creata']].map(r=>row({t:r[1],s:r[0]})).join('')+'<p>Ogni comando parte da te ed è registrato.</p>'}
  if(k==='help'){t='Assistenza';b=row({t:'Scrivici',s:'supporto@mitogroup.it'})+row({t:'Orari',s:'Lun–ven, 9–18'})}
  if(k==='cancel'){t='Disdire?';b='<p>La licenza resta attiva fino a fine periodo, poi non si rinnova. La VPS si disdice dal sito del fornitore.</p>';x='<button class="pill c" data-a="close">Tieni il piano</button><button class="pill dk c" data-a="close">Disdici</button>'}
@@ -493,9 +540,9 @@ function draw(){
  if(f.raw)h=f.raw;else{h=(f.top||'')+`<main class="scr" style="${f.dock?'padding-bottom:140px':''}">${f.body}</main>`;
   if(f.dock)h+=`<div class="fab col" style="flex-direction:column;gap:0">${f.dock}</div>`;else if(f.fabRaw)h+=f.fabRaw;else if(f.fab)h+=fab()}
  if(S.sh)h+=sheet();
- if(S.doc&&S.scr==='str')h+=docView(S.doc);
+ if(S.doc)h+=S.doc.startsWith('L:')?legalView(S.doc.slice(2)):(S.scr==='str'?docView(S.doc):'');
  if(S.toast)h+=`<div class="toast" role="status"><span class="live"></span>${S.toast}</div>`;
- if(!draw.sp){draw.sp=1;h+=`<div class="splash" aria-hidden="true">${wm(0,1)}</div>`}
+ if(!draw.sp){draw.sp=1;setTimeout(()=>app.querySelector('.splash')?.remove(),1700);h+=`<div class="splash" aria-hidden="true">${wm(0,1)}</div>`}
  app.innerHTML=h;
  const n=app.querySelector('.scr');if(keep&&n)n.scrollTop=y;keep=false;bindCharts();
  if(S.scr==='home'&&S.paid&&!draw.cu&&!matchMedia('(prefers-reduced-motion: reduce)').matches){draw.cu=1;const el=app.querySelector('[data-sv]');if(el){const to=12480.22,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/800),e=1-Math.pow(1-k,3);if(app.contains(el))el.textContent=eur(to*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}}
@@ -526,9 +573,10 @@ app.addEventListener('click',ev=>{
   case 'per':S.per=S.per==='1M'?'1A':'1M';draw();break;
   case 'sort':S.sort={r:'d',d:'o',o:'r'}[S.sort];draw();break;
   case 'noop':break;
-  case 'doc':S.doc=v;draw();app.querySelector('.paper')?.scrollTo(0,0);break;
+  case 'pdf':downloadPaper(v);break;
+  case 'doc':S.doc=v;S.sh=null;draw();app.querySelector('.paper')?.scrollTo(0,0);break;
   case 'docClose':S.doc=null;draw();break;
-  case 'tg':S[v]=S[v]?0:1;if(v==='own')S.alt=0;draw();break;
+  case 'tg':S[v]=S[v]?0:1;if(v==='limOn'&&!S.limOn)S.lim=null;if(v==='own')S.alt=0;draw();break;
   case 'sh':S.sh=v;S.arg=el.dataset.arg||null;draw();break;
   case 'close':case 'ovl':S.sh=null;draw();break;
   case 'alt':S.alt=+v;S.sh=null;draw();break;
@@ -547,7 +595,8 @@ app.addEventListener('click',ev=>{
   case 'reset':S=fresh();keep=false;draw();break;
  }
 });
-app.addEventListener('input',ev=>{if(ev.target.id!=='f-q')return;S.q=ev.target.value;keep=true;draw();const f=D.getElementById('f-q');f.focus();f.setSelectionRange(S.q.length,S.q.length)});
+app.addEventListener('input',ev=>{if(ev.target.id==='f-lim'){const n=parseInt(ev.target.value.replace(/\D/g,''),10);S.lim=n>0?Math.min(90,n):null;try{localStorage.setItem('mito-app-v4',JSON.stringify(Object.assign({},S,{sh:null,toast:null,doc:null})))}catch(e){}return}if(ev.target.id!=='f-q')return;S.q=ev.target.value;keep=true;draw();const f=D.getElementById('f-q');f.focus();f.setSelectionRange(S.q.length,S.q.length)});
+app.addEventListener('change',ev=>{if(ev.target.id==='f-lim'){keep=true;draw();if(S.lim)toast('Limite impostato al −'+S.lim+'%')}});
 app.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('fld')&&S.scr==='reg'){app.querySelector('[data-a=regNext]')?.click()}});
 D.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sh){S.sh=null;draw()}});
 draw();
